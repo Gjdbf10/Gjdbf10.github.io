@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사투리 판별사 – 이 말, 어느 동네 말투?</title>
+<meta name="description" content="경상·전라·충청·강원·제주 사투리 문장을 보고 어느 지역 말인지 맞혀 보세요. 10문제, 즉시 해설, 칭호와 레이더 차트 결과 카드, 오답 노트 도전장까지!">
+<meta property="og:title" content="사투리 판별사 – 이 말, 어느 동네 말투?">
+<meta property="og:description" content="'머라카노'는 경상도, '거시기'는 전라도… 그럼 '혼저옵서예'는? 10문제로 알아보는 나의 사투리 레벨 🗣️🗺️">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#E8703A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#E8703A; --brand-d:#B8450F; --ink:#3A2A1E; --muted:#6B5644;
+  --paper:#F4E8CF; --card:#FFFAF0; --line:#C9B28F;
+  --gs:#B93A2F; --jl:#2B7A4B; --cc:#2A5FA8; --gw:#6A4C9C; --jj:#0E7C86;
+  --display:'Jua','Noto Sans KR',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:'Noto Sans KR',system-ui,sans-serif; line-height:1.6;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 0%, rgba(232,112,58,.18), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(120,80,40,.07) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(120,80,40,.07) 47px 48px);
+  min-height:100vh; display:flex; flex-direction:column;
+}
+.wrap{width:100%; max-width:720px; margin:0 auto; padding:16px 16px 40px; flex:1}
+.top{display:flex; align-items:center; justify-content:space-between; padding:8px 0 14px}
+.brand{font-family:var(--display); font-size:1.35rem; display:flex; align-items:center; gap:8px}
+.brand .pin{display:inline-grid; place-items:center; width:38px; height:38px; background:var(--brand); border:2px solid var(--ink); border-radius:50% 50% 50% 8px; transform:rotate(-8deg); font-size:1.1rem}
+.route{flex:1; margin:0 12px; border-top:3px dashed var(--brand); opacity:.7}
+.compass{font-size:1.4rem}
+h1,h2,h3{font-family:var(--display); font-weight:400; line-height:1.3; margin:0}
+h1{font-size:clamp(1.9rem,7vw,2.6rem)}
+h2{font-size:1.5rem}
+:focus-visible{outline:3px solid var(--brand-d); outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:20px; box-shadow:5px 5px 0 var(--ink); padding:20px; margin-bottom:18px; position:relative}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.btn{font:inherit; font-weight:700; cursor:pointer; border:2px solid var(--ink); border-radius:14px; padding:10px 18px; min-height:48px; background:#fff; color:var(--ink); box-shadow:3px 3px 0 var(--ink); transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--brand-d); color:#fff}
+.btn.ghost{background:transparent; box-shadow:none; border-style:dashed}
+.btn[disabled]{opacity:.5; cursor:not-allowed}
+.btn.block{width:100%}
+.row{display:flex; flex-wrap:wrap; gap:10px}
+.row>.btn{flex:1 1 180px}
+.tag{display:inline-block; font-size:.8rem; font-weight:700; padding:2px 10px; border-radius:999px; color:#fff; background:var(--ink)}
+
+/* intro */
+.hero{text-align:center; padding-top:26px}
+.hero .meta{display:inline-block; background:var(--brand-d); color:#fff; font-weight:700; font-size:.85rem; padding:3px 12px; border-radius:999px; margin-bottom:10px}
+.hero p.tag-line{margin:12px auto 0; max-width:34em; color:var(--muted)}
+.bubbles{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:18px 0 6px}
+.mini{position:relative; font-family:var(--display); color:#fff; padding:6px 14px; border-radius:16px; border:2px solid var(--ink); font-size:1.02rem}
+.mini::after{content:""; position:absolute; bottom:-9px; left:16px; border:6px solid transparent; border-top-color:var(--ink)}
+.mini:nth-child(1){background:var(--gs); transform:rotate(-3deg)}
+.mini:nth-child(2){background:var(--jl); transform:rotate(2deg)}
+.mini:nth-child(3){background:var(--jj); transform:rotate(-1deg)}
+fieldset{border:2px dashed var(--line); border-radius:16px; padding:12px 14px 14px; margin:18px 0}
+legend{font-weight:700; padding:0 8px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{position:relative}
+.chip input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.chip span{display:inline-block; padding:8px 14px; border:2px solid var(--ink); border-radius:999px; background:#fff; font-weight:700}
+.chip input:checked+span{background:var(--ink); color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--brand-d); outline-offset:2px}
+.banner{background:#FFF1D6; border:2px solid var(--brand-d); border-radius:14px; padding:10px 14px; margin-bottom:16px; font-weight:500}
+
+/* quiz */
+.qtop{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; justify-content:space-between; margin-bottom:8px; font-weight:700}
+.score-chip{background:#fff; border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-size:.9rem}
+.progress{height:14px; background:#fff; border:2px solid var(--ink); border-radius:999px; overflow:hidden; margin-bottom:18px}
+.progress>i{display:block; height:100%; background:repeating-linear-gradient(45deg,var(--brand) 0 10px,#F08C5C 10px 20px); width:0; transition:width .35s}
+.ask{font-weight:700; color:var(--muted); margin:0 0 8px}
+.bubble{position:relative; background:#fff; border:2.5px solid var(--ink); border-radius:26px; padding:22px 20px; font-family:var(--display); font-size:clamp(1.3rem,5.4vw,1.8rem); line-height:1.5; box-shadow:5px 5px 0 var(--ink); margin-bottom:30px; word-break:keep-all}
+.bubble::before{content:""; position:absolute; left:34px; bottom:-20px; border:11px solid transparent; border-top-color:var(--ink); border-bottom:0}
+.bubble::after{content:""; position:absolute; left:36px; bottom:-14px; border:9px solid transparent; border-top-color:#fff; border-bottom:0}
+.opts{display:grid; gap:10px; grid-template-columns:1fr}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}.opts .opt:last-child{grid-column:1/-1}}
+.opt{font:inherit; text-align:left; display:flex; align-items:center; gap:12px; cursor:pointer; background:#fff; color:var(--ink); border:2px solid var(--ink); border-left:12px solid var(--c); border-radius:14px; padding:10px 14px; min-height:58px; box-shadow:3px 3px 0 var(--ink); transition:transform .12s}
+.opt:hover:not([disabled]){transform:translate(-1px,-1px)}
+.opt .num{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--c); color:#fff; font-weight:700; font-size:.85rem; flex:none}
+.opt .nm{font-weight:700; font-size:1.05rem}
+.opt .nm small{font-weight:400; color:var(--muted); display:block; font-size:.78rem}
+.opt .mark{margin-left:auto; font-weight:700; font-size:.85rem}
+.opt[disabled]{cursor:default; color:var(--ink)}
+.opt.dim{opacity:.6}
+.opt.correct{background:#DDF3E4; border-color:#1D6B3C; border-left-color:var(--c)}
+.opt.wrong{background:#FBE0DC; border-color:#A02C22; border-left-color:var(--c)}
+.fb{margin-top:20px; animation:pop .3s ease}
+@keyframes pop{from{transform:translateY(8px); opacity:0}to{transform:none; opacity:1}}
+.verdict{font-family:var(--display); font-size:1.35rem; margin-bottom:8px}
+.verdict.ok{color:#1D6B3C}.verdict.no{color:#A02C22}
+dl.exp{margin:0}
+dl.exp dt{font-weight:700; font-size:.85rem; color:var(--brand-d); margin-top:10px}
+dl.exp dd{margin:2px 0 0}
+.std{background:#FFF1D6; border-left:5px solid var(--brand); padding:6px 12px; border-radius:6px}
+
+/* result */
+.rescard{text-align:center; background:var(--card); background-image:radial-gradient(circle at 50% 0,rgba(232,112,58,.16),transparent 60%)}
+.rescard::before{content:""; position:absolute; inset:8px; border:2px dashed var(--brand); border-radius:14px; pointer-events:none}
+.badge{font-size:3rem; line-height:1}
+.rtitle{font-family:var(--display); font-size:clamp(1.8rem,7.5vw,2.4rem); color:var(--brand-d); margin:4px 0}
+.bigscore{font-family:var(--display); font-size:4.2rem; line-height:1.1}
+.bigscore small{font-size:1.6rem; color:var(--muted)}
+.radar{max-width:340px; margin:6px auto}
+.radar svg{width:100%; height:auto; display:block}
+.rchips{list-style:none; padding:0; margin:10px 0 0; display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.rchips li{background:#fff; border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-size:.88rem; font-weight:700; display:flex; gap:6px; align-items:center}
+.rchips i{width:10px; height:10px; border-radius:50%; background:var(--c); display:inline-block}
+.cmp{text-align:left; margin-top:16px; padding-top:14px; border-top:2px dashed var(--line); position:relative}
+.cmp h3{font-size:1.15rem; margin-bottom:6px}
+.brow{display:grid; grid-template-columns:7.5em 1fr 3em; gap:8px; align-items:center; margin:6px 0; font-size:.9rem; font-weight:700}
+.track{height:16px; background:#fff; border:2px solid var(--ink); border-radius:999px; overflow:hidden}
+.track i{display:block; height:100%; background:var(--c,var(--brand)); width:0}
+.sharebox textarea{width:100%; min-height:130px; font:inherit; font-size:.92rem; border:2px solid var(--ink); border-radius:12px; padding:10px; background:#fff; color:var(--ink); resize:vertical}
+label.lb{font-weight:700; display:block; margin-bottom:6px}
+select{font:inherit; padding:8px 10px; border:2px solid var(--ink); border-radius:10px; background:#fff; color:var(--ink); min-height:44px}
+.homesel{text-align:left; margin:14px 0 0}
+
+/* notes */
+.notes{list-style:none; padding:0; margin:0}
+.note .q{font-family:var(--display); font-size:1.25rem; margin:0 0 8px; word-break:keep-all}
+.note .pick{margin:0 0 6px; font-size:.95rem}
+
+footer{text-align:center; font-size:.85rem; color:var(--muted); padding:18px 16px 26px; border-top:2px dashed var(--line)}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; opacity:0; pointer-events:none; transition:.25s; z-index:20; max-width:90vw; text-align:center}
+.toast.on{opacity:1; transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="pin" aria-hidden="true">📍</span><span>사투리 판별사</span></div>
+    <span class="route" aria-hidden="true"></span>
+    <span class="compass" aria-hidden="true">🧭</span>
+  </header>
+
+  <noscript><p class="card">이 퀴즈는 자바스크립트가 필요해요. 브라우저 설정에서 켜 주세요.</p></noscript>
+
+  <main>
+    <!-- INTRO -->
+    <section id="v-intro" aria-labelledby="introTitle">
+      <div id="challengeBanner" class="banner" role="status" hidden></div>
+      <div class="card hero">
+        <span class="meta">🗣️ 10문제 · 약 3분</span>
+        <h1 id="introTitle" tabindex="-1" data-focus>이 말, 어느 동네 말투?</h1>
+        <div class="bubbles" aria-hidden="true">
+          <span class="mini">머라카노?</span><span class="mini">거시기 해부러~</span><span class="mini">혼저 옵서예</span>
+        </div>
+        <p class="tag-line">'머라카노'는 경상도, '거시기'는 전라도… 그럼 '혼저옵서예'는? 10문제로 알아보는 나의 사투리 레벨 🗣️🗺️</p>
+
+        <fieldset>
+          <legend>내 고향은? (선택)</legend>
+          <div class="chips" id="homeChips"></div>
+          <p class="muted small" style="margin:10px 0 0">고향을 고르면 결과에서 <b>고향 사투리 적중률</b>을 다른 지역과 비교해 줘요.</p>
+        </fieldset>
+
+        <button class="btn primary block" id="startBtn" type="button">퀴즈 시작하기 →</button>
+        <p class="muted small" id="bestLine" style="margin:12px 0 0" hidden></p>
+      </div>
+      <div class="card">
+        <h2>이렇게 진행돼요</h2>
+        <ol style="margin:10px 0 0; padding-left:1.2em">
+          <li>글로 된 사투리 문장을 보고 경상·전라·충청·강원·제주 중 한 곳을 골라요.</li>
+          <li>고르면 바로 정답과 함께 <b>뜻 · 유래 · 표준어</b> 해설이 나와요.</li>
+          <li>마지막엔 칭호와 지역별 적중률 레이더 차트 카드가 만들어져요.</li>
+          <li>틀린 문제는 <b>오답 노트</b>에 모여요. 친구에게 도전장도 보낼 수 있어요.</li>
+        </ol>
+        <p class="muted small" style="margin:12px 0 0">※ 같은 지역 안에서도 동네·세대마다 말씨가 달라요. 이 퀴즈는 해당 지역에서 대표적으로 알려진 말투를 기준으로 했어요. 키보드 숫자 1~5로도 답할 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="v-quiz" aria-labelledby="qCount" hidden>
+      <div class="qtop">
+        <span id="qCount" tabindex="-1">Q 1 / 10</span>
+        <span class="score-chip" id="qScore">맞힌 문제 0</span>
+        <button type="button" class="btn ghost" id="quitBtn" style="min-height:40px;padding:4px 12px">그만두기</button>
+      </div>
+      <div class="progress" role="progressbar" aria-label="진행도" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="prog"><i></i></div>
+      <p class="ask" id="modeLine">이 말, 어느 동네 말투일까요?</p>
+      <div class="bubble" id="qBox" tabindex="-1"><span id="qText"></span></div>
+      <div class="opts" id="opts" role="group" aria-label="지역 선택"></div>
+      <div id="fb" class="card fb" aria-live="polite" hidden></div>
+      <div style="margin-top:14px" id="nextWrap" hidden>
+        <button type="button" class="btn primary block" id="nextBtn">다음 문제 →</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="v-result" aria-labelledby="resHead" hidden>
+      <h2 id="resHead" tabindex="-1" data-focus style="margin:6px 0 12px">📜 나의 사투리 성적표</h2>
+      <div id="friendBox" class="banner" role="status" hidden></div>
+      <div class="card rescard" id="resultCard">
+        <div class="badge" id="resEmoji" aria-hidden="true">🗺️</div>
+        <div class="muted small" style="font-weight:700">나의 칭호</div>
+        <div class="rtitle" id="resTitle"></div>
+        <div class="bigscore"><span id="resScore">0</span><small> / 10</small></div>
+        <p id="resMsg" style="margin:4px 0 8px"></p>
+        <div class="radar" id="radar"></div>
+        <ul class="rchips" id="rchips"></ul>
+        <div class="homesel">
+          <label class="lb" for="homeSel">내 고향</label>
+          <select id="homeSel"></select>
+        </div>
+        <div class="cmp" id="cmp"></div>
+      </div>
+
+      <div class="card">
+        <h3>📓 오답 노트 · 도전장</h3>
+        <p class="muted" id="wrongLine" style="margin:6px 0 12px"></p>
+        <div class="row">
+          <button class="btn" type="button" id="toNotes">오답 노트 보기</button>
+          <button class="btn" type="button" id="saveImg">📸 결과 카드 이미지 저장</button>
+        </div>
+        <div class="sharebox" style="margin-top:16px">
+          <label class="lb" for="shareText">친구에게 보낼 도전장 문구</label>
+          <textarea id="shareText" readonly></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" type="button" id="copyBtn">문구 복사</button>
+            <button class="btn" type="button" id="shareBtn">공유하기</button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="againBtn">🔁 새 문제로 다시 풀기</button>
+        <button class="btn" type="button" id="homeBtn">처음으로</button>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="v-notes" aria-labelledby="notesHead" hidden>
+      <h2 id="notesHead" tabindex="-1" data-focus style="margin:6px 0 12px">📓 오답 노트</h2>
+      <div id="notesBanner" class="banner" role="status" hidden></div>
+      <ul class="notes" id="notesList"></ul>
+      <div class="row" id="notesActions"></div>
+    </section>
+  </main>
+</div>
+
+<footer>사투리 판별사 · © 2026 &nbsp;|&nbsp; 재미로 즐기는 방언 퀴즈</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const REGIONS=[
+  {k:'gs',name:'경상',full:'경상도',color:'#B93A2F',emoji:'🌊'},
+  {k:'jl',name:'전라',full:'전라도',color:'#2B7A4B',emoji:'🌾'},
+  {k:'cc',name:'충청',full:'충청도',color:'#2A5FA8',emoji:'🏯'},
+  {k:'gw',name:'강원',full:'강원도',color:'#6A4C9C',emoji:'⛰️'},
+  {k:'jj',name:'제주',full:'제주도',color:'#0E7C86',emoji:'🍊'}
+];
+const REG={}; REGIONS.forEach(r=>REG[r.k]=r);
+
+const POOL=[
+// 경상
+{r:'gs',t:'니 밥 묵았나? 안 묵었으모 같이 묵으러 가자.',m:"'묵다'는 '먹다', '-나'는 예/아니오로 답하는 질문의 끝맺음이에요.",o:"경상 방언은 의문사가 없으면 '-나', 있으면 '-노'로 끝맺는 구분이 뚜렷해요. '밥 묵았나?'와 '뭐 하노?'처럼요.",s:'너 밥 먹었니? 안 먹었으면 같이 먹으러 가자.'},
+{r:'gs',t:'아침부터 와 이리 시끄럽노? 뭐라카는지 하나도 모르겠다.',m:"'와'는 왜, '이리'는 이렇게, '뭐라카는지'는 뭐라고 하는지예요.",o:"'와'처럼 의문사가 들어간 질문은 '-노'로 끝나요. 경상도 말에서 가장 유명한 특징이에요.",s:'아침부터 왜 이렇게 시끄럽니? 뭐라고 하는지 하나도 모르겠다.'},
+{r:'gs',t:'오늘은 억수로 덥네예. 아이스크림 하나 사 무야겠다.',m:"'억수로'는 '아주, 굉장히'라는 뜻의 부사예요.",o:"'억수같이 쏟아지는 비'의 '억수'에서 뜻이 넓어져 '엄청나게'로 쓰이게 됐다고 알려져 있어요. 부산·경남에서 특히 자주 들려요.",s:'오늘은 아주 덥네요. 아이스크림 하나 사 먹어야겠다.'},
+{r:'gs',t:'정구지 찌짐 부치 묵자. 막걸리도 한 사발 하고!',m:"'정구지'는 부추, '찌짐'은 부침개예요.",o:"부추를 먹으면 정(精)이 오래간다는 뜻의 '정구지(精久持)'에서 왔다는 설이 있어요. 같은 부추를 전라도에서는 '솔', 충청도에서는 '졸'이라 부르기도 해요.",s:'부추 부침개 부쳐 먹자. 막걸리도 한 사발 하고!'},
+{r:'gs',t:'아이고 마, 내 그 말 듣고 고마 놀랬뿌릿다 아이가.',m:"'고마'는 '그냥, 그만', '-아이가'는 '~하잖아'예요.",o:"'-아이가'는 상대에게 동의를 구하는 경상도 특유의 어미예요. '놀랬뿌릿다'의 '-뿌-'는 일이 완전히 끝나 버렸다는 느낌을 더해요.",s:'아이고 참, 나 그 말 듣고 그냥 놀라 버렸잖아.'},
+{r:'gs',t:'저 아는 참 똑똑하데이. 커서 뭐가 돼도 되겠다.',m:"'아'는 '아이', '-데이'는 말끝에 힘을 주는 어미예요.",o:"경상 방언에서는 '아이'를 '아'로 줄여 부르고, 다정하게 일러 줄 때 '-데이'를 붙여요. 전라도 '-당께'와 자주 비교되는 어미예요.",s:'저 아이는 참 똑똑하단다. 커서 뭐가 돼도 되겠다.'},
+// 전라
+{r:'jl',t:'아따, 오늘 날씨가 겁나게 좋당께. 소풍 가고 잡네잉.',m:"'아따'는 감탄사, '겁나게'는 '매우', '-당께'는 힘주어 말하는 어미예요.",o:"'겁나게'는 '겁이 날 정도로'에서 뜻이 넓어져 '엄청'이 됐고, '-당께'는 '~다니까'에 해당하는 전라도 대표 어미예요.",s:'아이고, 오늘 날씨가 아주 좋다니까. 소풍 가고 싶네.'},
+{r:'jl',t:'워매, 징하게 오래 걸리네잉. 나 허벌나게 기다렸당께.',m:"'워매'는 '어머나', '징하다'는 '지긋지긋하다/대단하다', '허벌나게'는 '엄청나게'예요.",o:"'징하다'는 '징글징글하다'와 같은 계열의 말이에요. 놀람·감탄·짜증을 한 번에 담는 전라도식 표현이에요.",s:'어머나, 정말 오래 걸리네. 나 엄청 기다렸다니까.'},
+{r:'jl',t:'오매, 단풍 들것네! 저그 감나무 잎 좀 보랑께.',m:"'오매'는 '어머나', '들것네'는 '들겠네', '저그'는 '저기'예요.",o:"전남 강진 출신 시인 김영랑이 시 「오-매 단풍 들것네」에서 이 말을 써서 널리 알려졌어요.",s:'어머나, 단풍 들겠네! 저기 감나무 잎 좀 보라니까.'},
+{r:'jl',t:'거시기, 그 거시기 좀 갖다 주라잉. 거시기 있잖애, 거시기!',m:"말하려는 대상이 얼른 떠오르지 않을 때 쓰는 만능 대용어예요.",o:"반전! '거시기'는 표준국어대사전에도 올라 있는 말이라 전국에서 쓰지만, 전라도 말의 상징처럼 굳었어요. 상황에 따라 뜻이 달라지는 마법의 단어로 유명해요.",s:'그것 있잖아, 그것. 그거 좀 갖다 주라.'},
+{r:'jl',t:'쩌그 쩌그, 저 사람 좀 보랑께. 참말로 짠하네잉.',m:"'쩌그'는 '저기', '짠하다'는 '안쓰럽고 마음이 쓰이다'예요.",o:"전라도 말은 '-잉'처럼 말끝을 길게 올려 정을 담는 것으로 유명해요. '-랑께'도 대표적인 말끝이고요.",s:'저기 저기, 저 사람 좀 보라니까. 정말 안쓰럽네.'},
+{r:'jl',t:'다쳤어도 암시랑토 안 하당께. 걱정 말드라고잉.',m:"'암시랑토 안 하다'는 '아무렇지도 않다'는 뜻이에요.",o:"'아무렇지도'가 줄고 변한 말로, 전라도에서 '암시랑토 않다'로 자주 써요. 괜찮다고 안심시킬 때 정겹게 쓰이죠.",s:'다쳤어도 아무렇지도 않다니까. 걱정하지 마.'},
+// 충청
+{r:'cc',t:'워디 가는 겨? 같이 가유.',m:"'워디'는 '어디', '-는 겨'는 '-는 거야?', '-유'는 '-요'예요.",o:"충청도 말은 '-유', '-겨', '-슈' 같은 부드러운 어미 덕분에 느긋한 인상으로 유명해요.",s:'어디 가는 거야? 같이 가요.'},
+{r:'cc',t:'아니, 그게 뭐래유? 나는 하나도 몰랐슈.',m:"'뭐래유'는 '뭐예요', '몰랐슈'는 '몰랐어요'예요.",o:"'-슈'는 충청도 말에서 자주 들리는 부드러운 존대 말끝이에요. 서두르지 않는 느릿한 말투의 대명사가 됐죠.",s:'아니, 그게 뭐예요? 나는 하나도 몰랐어요.'},
+{r:'cc',t:'얼릉 와봐유. 안 오면 늦는다니께유.',m:"'얼릉'은 '얼른', '-니께유'는 '-니까요'예요.",o:"'-니께'에 존대 '-유'가 붙은 충청도 말투예요. 급한 상황에서도 어딘가 여유가 느껴지는 게 매력이에요.",s:'얼른 와 봐요. 안 오면 늦는다니까요.'},
+{r:'cc',t:'그랴, 그랴. 알았슈. 내가 알아서 할겨.',m:"'그랴'는 '그래', '할겨'는 '할 거야'예요.",o:"충청도 말은 '-ㄹ겨', '-는겨'로 끝나는 짧은 말끝이 자주 쓰여요. '그랴'는 '그래'가 변한 형태예요.",s:'그래, 그래. 알겠어요. 내가 알아서 할 거야.'},
+{r:'cc',t:'아이구, 이를 워쩐대유. 비가 와서 다 젖었네유.',m:"'워쩐대유'는 '어쩌나요', '젖었네유'는 '젖었네요'예요.",o:"'-ㄴ대유'는 걱정스러운 마음을 부드럽게 표현하는 어미로 충청도에서 자주 들려요.",s:'아이고, 이를 어쩌나요. 비가 와서 다 젖었네요.'},
+{r:'cc',t:'그건 내가 잘 모르겄슈. 쪼끔만 지둘려봐유.',m:"'모르겄슈'는 '모르겠어요', '지둘리다'는 '기다리다'예요.",o:"'기다리다'를 충청도에서는 '지둘리다'라고도 해요. 느긋한 충청도 말과 참 잘 어울리는 단어죠.",s:'그건 내가 잘 모르겠어요. 조금만 기다려 봐요.'},
+// 강원
+{r:'gw',t:'강냉이 쪄 놨으니 많이 드시래요. 올해 강냉이는 참 달드래요.',m:"'강냉이'는 옥수수, '-드래요'는 전해 들은 이야기를 옮길 때 쓰는 말끝이에요.",o:"강원도는 옥수수로 유명해서 '강냉이'라는 말이 일상이에요. '강남(江南)에서 들어온 곡식'이라는 뜻에서 왔다는 설이 있어요. '-드래요'는 강원 말투로 자주 흉내 내는 어미예요.",s:'옥수수 쪄 놨으니 많이 드세요. 올해 옥수수는 참 달대요.'},
+{r:'gw',t:'장터에서 올챙이국수 먹었드래요. 옥수수로 만들어서 쫀득하드래요.',m:"올챙이처럼 생긴 면을 옥수수 가루로 만든 국수예요.",o:"옥수수 가루를 쑤어 구멍 뚫린 틀로 눌러 내리면 올챙이 모양의 면이 돼요. 쌀이 귀했던 산간 지방 강원도의 향토 음식이에요.",s:'장터에서 올챙이국수를 먹었대요. 옥수수로 만들어서 쫀득하대요.'},
+{r:'gw',t:'머이 그렇게 급해요? 눈길이라 천천히 가래요.',m:"'머이'는 '뭐가/뭘', '-래요'는 권유·전언의 말끝이에요.",o:"강원 방언은 영서는 중부 방언, 영동은 경상·함경 방언과 닮은 점이 섞여 있어요. 그래서 이북 말씨와 비슷한 어형도 보여요.",s:'뭐가 그렇게 급해요? 눈길이니까 천천히 가요.'},
+{r:'gw',t:'감자옹심이 한 그릇 먹으니 속이 든든하드래요. 눈 오는 날엔 그저 옹심이래요.',m:"'옹심이'는 감자를 갈아 빚은 동그란 새알심이에요.",o:"감자 농사가 많은 강원도에서 감자를 갈아 빚어 국물에 넣어 먹는 음식이에요. '옹심이'는 '새알심'의 강원 방언이기도 해요.",s:'감자옹심이 한 그릇 먹으니 속이 든든하대요. 눈 오는 날엔 그저 옹심이래요.'},
+{r:'gw',t:'산에 올라 곰취를 한 소쿠리 뜯어 왔드래요. 쌈 싸 먹으면 향이 좋드래요.',m:"곰취는 산에서 나는 나물이고, 쌈으로 먹으면 향이 좋아요.",o:"곰취·곤드레 같은 산나물은 강원도 산간의 대표 먹거리예요. 말끝 '-드래요'가 강원도 말투를 잘 보여 줘요.",s:'산에 올라 곰취를 한 소쿠리 뜯어 왔대요. 쌈 싸 먹으면 향이 좋대요.'},
+{r:'gw',t:'저 고개만 넘으면 대관령이래요. 눈이 많이 와서 길이 막힌다 하드래요.',m:"'-이래요', '-하드래요' 모두 전해 들은 말을 옮기는 말투예요.",o:"대관령은 겨울이면 눈이 많이 오기로 유명해요. 눈 많은 고장답게 눈길·고갯길 이야기가 말에도 자주 등장해요.",s:'저 고개만 넘으면 대관령이래요. 눈이 많이 와서 길이 막힌다고 하대요.'},
+// 제주
+{r:'jj',t:'혼저 옵서예! 하영 먹읍서.',m:"'혼저'는 '어서', '옵서예'는 '오세요', '하영'은 '많이'예요.",o:"제주어는 중세 국어의 흔적이 남아 있어 유네스코가 '아주 심각하게 위기에 처한 언어'로 분류했어요(2010).",s:'어서 오세요! 많이 드세요.'},
+{r:'jj',t:'무사 경 햄수광? 어디 감수광?',m:"'무사'는 왜, '경'은 그렇게, '햄수광'은 하고 계십니까, '감수광'은 가고 계십니까예요.",o:"'-ㅁ수광'은 지금 진행 중인 일을 정중하게 묻는 제주 어미예요. 제주어는 육지 말과 어휘·어미가 많이 달라요.",s:'왜 그렇게 하고 계세요? 어디 가세요?'},
+{r:'jj',t:'폭삭 속았수다. 이제 쉬었다 갑서예.',m:"'폭삭 속았수다'는 '정말 수고하셨습니다', '갑서예'는 '가세요'예요.",o:"'속다'는 제주에서 '수고하다'는 뜻으로 쓰여요. 같은 이름의 드라마로 전국에 알려졌지만 원래는 일상의 인사말이에요.",s:'정말 수고하셨습니다. 이제 쉬었다 가세요.'},
+{r:'jj',t:'삼춘, 우리 어멍이 이거 가졍 가랜 햄수다.',m:"'삼춘'은 어른을 부르는 호칭, '어멍'은 어머니, '가졍 가랜'은 '가지고 가라고'예요.",o:"제주에서는 촌수와 상관없이 이웃 어른을 '삼춘'이라 불러요. 남녀 구분 없이 쓰는 정다운 호칭이에요.",s:'삼촌, 우리 어머니가 이거 가지고 가라고 하세요.'},
+{r:'jj',t:'속솜헙서. 아기 자고 있수다. 몬딱 조용히 헙서.',m:"'속솜하다'는 '조용하다', '몬딱'은 '모두, 전부'예요.",o:"'속솜허다'는 소리 없이 조용히 하라는 제주 고유어예요. '몬딱'은 '모조리'라는 뜻으로 일상에서 자주 써요.",s:'조용히 하세요. 아기 자고 있어요. 모두 조용히 하세요.'},
+{r:'jj',t:'오늘은 바당에 강 놀멍 쉬멍 걸었수다. 물빛이 하영 곱닥허우다.',m:"'바당'은 바다, '강'은 가서, '놀멍 쉬멍'은 놀며 쉬며예요.",o:"'-멍'은 '-며'에 해당하는 연결어미예요. '놀멍 쉬멍 걸으멍'은 제주 올레길의 슬로건으로도 유명해요.",s:'오늘은 바다에 가서 놀며 쉬며 걸었습니다. 물빛이 아주 곱습니다.'}
+];
+POOL.forEach((q,i)=>q.id=i);
+
+const TITLES=[
+ {min:0,name:'서울깍쟁이 입문자',emoji:'🏙️',msg:'표준어의 세계에서 막 건너오셨군요! 오답 노트로 사투리 입문 코스를 밟아 봐요.'},
+ {min:3,name:'방언 새내기',emoji:'🌱',msg:'드라마에서 들어 본 말은 알아보는 단계! 조금만 더 들으면 귀가 트여요.'},
+ {min:5,name:'동네 눈치 백단',emoji:'🕵️',msg:'절반쯤은 눈치로 맞혔어요. 어미와 어휘의 단서를 읽는 눈이 생겼네요.'},
+ {min:7,name:'팔도 방언 탐험가',emoji:'🧭',msg:'팔도를 누비는 귀! 이제 어디서 길을 잃어도 말투로 길을 찾겠어요.'},
+ {min:9,name:'전국 방언 통역사',emoji:'🗺️',msg:'거의 만점! 지역 간 통역 아르바이트도 가능한 수준이에요.'}
+];
+const titleOf=n=>{let t=TITLES[0]; TITLES.forEach(x=>{if(n>=x.min)t=x}); return t;};
+
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+const state={home:store.get('sdj_home')||'',mode:'full',qs:[],idx:0,answers:[],score:0,locked:false,wrong:[],myPick:{},res:null,friend:null};
+if(!REG[state.home])state.home='';
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+const views=['intro','quiz','result','notes'];
+function show(name){
+  views.forEach(v=>{$('#v-'+v).hidden=(v!==name)});
+  window.scrollTo(0,0);
+  const f=document.querySelector('#v-'+name+' [data-focus]'); if(f) f.focus({preventScroll:true});
+}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- Intro ---------- */
+function buildHomeChips(){
+  const box=$('#homeChips');
+  const items=[{k:'',label:'그 외 / 잘 모르겠어요'}].concat(REGIONS.map(r=>({k:r.k,label:r.full})));
+  box.innerHTML=items.map(it=>`<label class="chip"><input type="radio" name="home" value="${it.k}"${state.home===it.k?' checked':''}><span>${it.label}</span></label>`).join('');
+  box.addEventListener('change',e=>{if(e.target.name==='home'){state.home=e.target.value;store.set('sdj_home',state.home)}});
+  const sel=$('#homeSel');
+  sel.innerHTML=items.map(it=>`<option value="${it.k}">${it.k?it.label+' 출신':'선택 안 함'}</option>`).join('');
+}
+function showBest(){
+  const b=store.get('sdj_best'); const el=$('#bestLine');
+  if(b!==null){el.hidden=false;el.textContent='🏅 내 최고 기록: '+b+' / 10점'}
+}
+function parseChallenge(){
+  const m=location.hash.match(/c=(\d{1,2})/); if(!m) return;
+  const sc=Math.min(10,+m[1]); const hm=location.hash.match(/h=([a-z]{2})/);
+  state.friend={score:sc,h:hm&&REG[hm[1]]?hm[1]:''};
+  const b=$('#challengeBanner'); b.hidden=false;
+  b.textContent='👋 친구가 '+sc+' / 10점으로 도전장을 보냈어요'+(state.friend.h?' (고향: '+REG[state.friend.h].full+')':'')+'! 넘어설 수 있을까요?';
+}
+
+/* ---------- Quiz ---------- */
+function buildQuiz(){
+  let pick=[];
+  REGIONS.forEach(r=>{pick=pick.concat(shuffle(POOL.filter(q=>q.r===r.k)).slice(0,2))});
+  return shuffle(pick);
+}
+function buildOpts(){
+  $('#opts').innerHTML=REGIONS.map((r,i)=>`<button type="button" class="opt" data-r="${r.k}" style="--c:${r.color}"><span class="num" aria-hidden="true">${i+1}</span><span class="nm">${r.full}<small aria-hidden="true">${r.emoji}</small></span><span class="mark"></span></button>`).join('');
+  $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(b.dataset.r)});
+}
+function begin(){
+  state.idx=0;state.answers=[];state.score=0;state.locked=false;
+  $('#modeLine').textContent=state.mode==='retry'?'🔁 오답 노트 다시 도전! 이번엔 맞힐 수 있죠?':'이 말, 어느 동네 말투일까요?';
+  show('quiz'); renderQ();
+}
+function renderQ(){
+  const q=state.qs[state.idx],n=state.qs.length;
+  state.locked=false;
+  $('#qCount').textContent='Q '+(state.idx+1)+' / '+n;
+  $('#qScore').textContent='맞힌 문제 '+state.score;
+  const p=$('#prog'); p.setAttribute('aria-valuemax',n); p.setAttribute('aria-valuenow',state.idx);
+  p.firstElementChild.style.width=(state.idx/n*100)+'%';
+  $('#qText').textContent='“'+q.t+'”';
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.className='opt';b.querySelector('.mark').textContent=''});
+  $('#fb').hidden=true;$('#nextWrap').hidden=true;
+  $('#qBox').focus({preventScroll:true});
+}
+function answer(pick){
+  if(state.locked)return; state.locked=true;
+  const q=state.qs[state.idx],ok=pick===q.r;
+  state.answers.push({q,pick,ok}); state.myPick[q.id]=pick; if(ok)state.score++;
+  document.querySelectorAll('.opt').forEach(b=>{
+    const k=b.dataset.r; b.disabled=true;
+    if(k===q.r){b.classList.add('correct');b.querySelector('.mark').textContent='✅ 정답'}
+    else if(k===pick){b.classList.add('wrong');b.querySelector('.mark').textContent='❌ 내 선택'}
+    else b.classList.add('dim');
+  });
+  $('#qScore').textContent='맞힌 문제 '+state.score;
+  const R=REG[q.r],last=state.idx+1>=state.qs.length;
+  const fb=$('#fb');
+  fb.hidden=false;
+  fb.innerHTML=`<div class="verdict ${ok?'ok':'no'}">${ok?'🎉 정답이에요!':'😮 아쉬워요!'} <span class="tag" style="background:${R.color}">${R.full} 말투</span></div>
+  <dl class="exp"><dt>💬 뜻</dt><dd>${q.m}</dd><dt>📖 유래 · 특징</dt><dd>${q.o}</dd><dt>🔤 표준어로는</dt><dd class="std">${q.s}</dd></dl>`;
+  $('#nextBtn').textContent=last?'결과 보기 🏁':'다음 문제 →';
+  $('#nextWrap').hidden=false;
+  fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+  $('#nextBtn').focus({preventScroll:true});
+}
+function next(){
+  if(state.idx+1>=state.qs.length)return finish();
+  state.idx++;renderQ();window.scrollTo(0,0);
+}
+function finish(){
+  const p=$('#prog');p.firstElementChild.style.width='100%';
+  if(state.mode==='full'){
+    const per={};REGIONS.forEach(r=>per[r.k]={ok:0,total:0});
+    state.answers.forEach(a=>{per[a.q.r].total++;if(a.ok)per[a.q.r].ok++});
+    const pct={};REGIONS.forEach(r=>pct[r.k]=per[r.k].total?Math.round(per[r.k].ok/per[r.k].total*100):0);
+    state.res={score:state.score,per,pct,title:titleOf(state.score)};
+    state.wrong=state.answers.filter(a=>!a.ok).map(a=>a.q.id);
+    const best=store.get('sdj_best');
+    if(best===null||state.score>+best)store.set('sdj_best',String(state.score));
+    renderResult();show('result');
+  }else{
+    const fixed=state.answers.filter(a=>a.ok).map(a=>a.q.id);
+    state.wrong=state.wrong.filter(id=>fixed.indexOf(id)<0);
+    const msg='다시 도전 결과: '+state.score+' / '+state.qs.length+' 정답! '+(state.wrong.length?'남은 오답 '+state.wrong.length+'개, 한 번 더?':'오답을 모두 정복했어요 🎉');
+    renderNotes(msg);show('notes');
+  }
+}
+
+/* ---------- Radar ---------- */
+function radarSVG(vals){
+  const c=150,R=88,n=5;
+  const P=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*R*v,c+Math.sin(a)*R*v]};
+  const poly=v=>REGIONS.map((_,i)=>P(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const aria='지역별 적중률: '+REGIONS.map((r,i)=>r.name+' '+vals[i]+'%').join(', ');
+  let s=`<svg viewBox="0 0 300 300" role="img" aria-label="${aria}">`;
+  [.25,.5,.75,1].forEach(v=>{s+=`<polygon points="${poly(v)}" fill="${v===1?'#fff':'none'}" fill-opacity=".6" stroke="#C9B28F" stroke-width="1.2"${v===1?'':' stroke-dasharray="3 3"'}/>`});
+  REGIONS.forEach((_,i)=>{const [x,y]=P(i,1);s+=`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#C9B28F" stroke-width="1"/>`});
+  s+=`<polygon points="${vals.map((v,i)=>P(i,v/100).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="#E8703A" fill-opacity=".38" stroke="#B8450F" stroke-width="3" stroke-linejoin="round"/>`;
+  REGIONS.forEach((r,i)=>{
+    const [x,y]=P(i,vals[i]/100);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${r.color}" stroke="#3A2A1E" stroke-width="1.5"/>`;
+    const [lx,ly]=P(i,1.3);
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly-1).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="${r.color}" font-family="'Noto Sans KR',sans-serif">${r.emoji} ${r.name}</text>`;
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly+14).toFixed(1)}" text-anchor="middle" font-size="12" fill="#3A2A1E" font-family="'Noto Sans KR',sans-serif">${vals[i]}%</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ---------- Result ---------- */
+function renderResult(){
+  const R=state.res,t=R.title;
+  $('#resEmoji').textContent=t.emoji;
+  $('#resTitle').textContent=t.name;
+  $('#resScore').textContent=R.score;
+  $('#resMsg').textContent=t.msg;
+  $('#radar').innerHTML=radarSVG(REGIONS.map(r=>R.pct[r.k]));
+  $('#rchips').innerHTML=REGIONS.map(r=>`<li style="--c:${r.color}"><i aria-hidden="true"></i>${r.name} ${R.per[r.k].ok}/${R.per[r.k].total}</li>`).join('');
+  $('#homeSel').value=state.home;
+  renderCompare();
+  const w=state.wrong.length;
+  $('#wrongLine').textContent=w?`틀린 문제 ${w}개가 오답 노트에 모였어요. 다시 도전하거나 친구에게 도전장을 보내 보세요!`:'🎉 틀린 문제가 하나도 없어요! 오답 노트는 비어 있어요.';
+  $('#toNotes').disabled=!w;
+  const fr=$('#friendBox');
+  if(state.friend){
+    fr.hidden=false;
+    const d=R.score-state.friend.score;
+    fr.textContent=`🆚 친구 ${state.friend.score}점 vs 나 ${R.score}점 — `+(d>0?'내가 이겼어요! 🏆':d===0?'무승부! 막상막하 🤝':'아쉽게 졌어요. 한 번 더 도전해 볼까요? 🔥');
+  }else fr.hidden=true;
+  updateShare();
+}
+function renderCompare(){
+  const R=state.res,h=state.home,box=$('#cmp');
+  if(!h){box.innerHTML='<h3>🏠 고향 사투리 적중률</h3><p class="muted" style="margin:0">위에서 고향을 고르면 고향 말과 다른 지역 말의 적중률을 비교해 줘요.</p>';return}
+  const hp=R.pct[h],others=REGIONS.filter(r=>r.k!==h);
+  const op=Math.round(others.reduce((s,r)=>s+R.pct[r.k],0)/others.length);
+  const msg=hp>op?`고향 말은 역시 내가 제일 잘 알아! 🏠 (다른 지역보다 +${hp-op}%p)`:hp===op?'고향 말도 타지 말도 비슷하게 알아요. 균형형 방언러! ⚖️':'앗, 고향 말이 더 헷갈렸어요? “우리 동네 말인 줄 알았는데 다른 지역 거였다고?” 🤯';
+  box.innerHTML=`<h3>🏠 ${REG[h].full} 사투리 적중률</h3>
+  <div class="brow"><span>내 고향 (${REG[h].name})</span><div class="track"><i style="--c:${REG[h].color};width:${hp}%"></i></div><span>${hp}%</span></div>
+  <div class="brow"><span>다른 지역 평균</span><div class="track"><i style="--c:#6B5644;width:${op}%"></i></div><span>${op}%</span></div>
+  <p style="margin:8px 0 0">${msg}</p>`;
+}
+function baseUrl(){return location.href.split('#')[0]}
+function buildShare(){
+  const R=state.res,h=state.home;
+  const url=baseUrl()+'#c='+R.score+(h?'&h='+h:'');
+  let text=`🗣️ 사투리 판별사에서 ${R.score}/10점, “${R.title.name}” ${R.title.emoji} 칭호를 받았어!`;
+  if(h)text+=`\n내 고향 ${REG[h].full} 사투리 적중률은 ${R.pct[h]}%.`;
+  text+='\n너는 몇 점? 내 고향 사투리 맞힐 수 있어? 👉';
+  return {text,url};
+}
+function updateShare(){const s=buildShare();$('#shareText').value=s.text+' '+s.url}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      const ok=document.execCommand('copy');ta.remove();return ok;
+    }catch(e2){return false}
+  }
+}
+async function doShare(s){
+  if(navigator.share){
+    try{await navigator.share({title:'사투리 판별사',text:s.text,url:s.url});return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const ok=await copy(s.text+' '+s.url);
+  toast(ok?'공유 기능이 없어 문구를 복사했어요 📋':'복사에 실패했어요. 문구를 직접 선택해 주세요');
+}
+
+/* ---------- Notes ---------- */
+function renderNotes(banner){
+  const b=$('#notesBanner');b.hidden=!banner;b.textContent=banner||'';
+  const list=$('#notesList');
+  if(!state.wrong.length){
+    list.innerHTML='<li class="card"><h3>🎉 오답이 하나도 없어요!</h3><p class="muted" style="margin:6px 0 0">모든 문제를 정복했어요. 새 문제로 다시 풀어 볼까요?</p></li>';
+  }else{
+    list.innerHTML=state.wrong.map(id=>{
+      const q=POOL[id],R=REG[q.r],my=REG[state.myPick[id]];
+      return `<li class="card note"><p class="q">“${q.t}”</p>
+      <p class="pick">내 답: <b>${my?my.full:'-'}</b> → 정답 <span class="tag" style="background:${R.color}">${R.full}</span></p>
+      <dl class="exp"><dt>💬 뜻</dt><dd>${q.m}</dd><dt>📖 유래 · 특징</dt><dd>${q.o}</dd><dt>🔤 표준어로는</dt><dd class="std">${q.s}</dd></dl></li>`;
+    }).join('');
+  }
+  const acts=$('#notesActions');
+  let h='';
+  if(state.wrong.length){
+    h+='<button class="btn primary" type="button" id="nRetry">🔁 틀린 문제 다시 도전</button>';
+    h+='<button class="btn" type="button" id="nShare">💌 오답 도전장 공유</button>';
+  }
+  if(state.res)h+='<button class="btn" type="button" id="nBack">결과 카드로</button>';
+  h+='<button class="btn" type="button" id="nNew">새 퀴즈</button>';
+  acts.innerHTML=h;
+}
+function wrongShare(){
+  const qs=state.wrong.slice(0,3).map((id,i)=>`${i+1}) “${POOL[id].t}”`).join('\n');
+  const text=`🗣️ 사투리 판별사 오답 도전장!\n내가 틀린 문제 ${state.wrong.length}개 😭 이 말, 어느 동네 말투게?\n${qs}\n너라면 맞힐 수 있어? 👉`;
+  return {text,url:baseUrl()+'#c='+(state.res?state.res.score:0)+(state.home?'&h='+state.home:'')};
+}
+
+/* ---------- Image card ---------- */
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+async function saveCard(){
+  const R=state.res;if(!R)return;
+  try{await document.fonts.load('48px Jua');await document.fonts.load('700 28px "Noto Sans KR"')}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d');
+  const D=s=>`${s}px Jua,"Noto Sans KR",sans-serif`,B=s=>`700 ${s}px "Noto Sans KR",sans-serif`;
+  g.fillStyle='#F4E8CF';g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(120,80,40,.09)';g.lineWidth=2;
+  for(let i=0;i<W;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke()}
+  for(let j=0;j<H;j+=64){g.beginPath();g.moveTo(0,j);g.lineTo(W,j);g.stroke()}
+  g.fillStyle='#FFFAF0';rr(g,40,40,W-80,H-80,40);g.fill();
+  g.strokeStyle='#3A2A1E';g.lineWidth=6;g.stroke();
+  g.setLineDash([16,12]);g.strokeStyle='#E8703A';g.lineWidth=4;rr(g,66,66,W-132,H-132,30);g.stroke();g.setLineDash([]);
+  g.textAlign='center';g.fillStyle='#3A2A1E';
+  g.font=D(48);g.fillText('📍 사투리 판별사',W/2,150);
+  g.font=B(28);g.fillStyle='#6B5644';g.fillText('이 말, 어느 동네 말투?',W/2,196);
+  g.font='100px sans-serif';g.fillText(R.title.emoji,W/2,330);
+  g.font=D(84);g.fillStyle='#B8450F';g.fillText(R.title.name,W/2,430);
+  g.font=D(150);g.fillStyle='#3A2A1E';g.fillText(R.score+' / 10',W/2,580);
+  // radar
+  const cx=W/2,cy=915,Rr=225,n=5;
+  const P=(i,v,k)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*Rr*v*(k||1),cy+Math.sin(a)*Rr*v*(k||1)]};
+  [1,.75,.5,.25].forEach(v=>{g.beginPath();REGIONS.forEach((_,i)=>{const [x,y]=P(i,v);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
+    if(v===1){g.fillStyle='#fff';g.fill()}g.setLineDash(v===1?[]:[8,8]);g.strokeStyle='#C9B28F';g.lineWidth=2;g.stroke();g.setLineDash([])});
+  REGIONS.forEach((_,i)=>{const [x,y]=P(i,1);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.strokeStyle='#C9B28F';g.lineWidth=2;g.stroke()});
+  g.beginPath();REGIONS.forEach((r,i)=>{const [x,y]=P(i,R.pct[r.k]/100);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
+  g.fillStyle='rgba(232,112,58,.4)';g.fill();g.strokeStyle='#B8450F';g.lineWidth=7;g.lineJoin='round';g.stroke();
+  REGIONS.forEach((r,i)=>{
+    const [x,y]=P(i,R.pct[r.k]/100);g.beginPath();g.arc(x,y,12,0,7);g.fillStyle=r.color;g.fill();g.strokeStyle='#3A2A1E';g.lineWidth=3;g.stroke();
+    const [lx,ly]=P(i,1,1.2);
+    g.fillStyle=r.color;g.font=B(34);g.fillText(r.emoji+' '+r.name,lx,ly-2);
+    g.fillStyle='#3A2A1E';g.font=B(30);g.fillText(R.pct[r.k]+'%',lx,ly+36);
+  });
+  g.fillStyle='#3A2A1E';g.font=B(32);
+  if(state.home){
+    g.fillText(`🏠 내 고향 ${REG[state.home].full} 적중률 ${R.pct[state.home]}%`,W/2,1225);
+  }else{g.fillText('나도 내 고향 사투리 맞힐 수 있을까?',W/2,1225)}
+  g.font=B(26);g.fillStyle='#6B5644';g.fillText('사투리 판별사 · © 2026',W/2,1285);
+  cv.toBlob(b=>{
+    if(!b){toast('이미지 저장에 실패했어요');return}
+    const u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download='사투리판별사-결과.png';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast('결과 카드를 저장했어요 📸');
+  },'image/png');
+}
+
+/* ---------- Wire up ---------- */
+function startFull(){
+  const chk=document.querySelector('input[name=home]:checked');if(chk){state.home=chk.value;store.set('sdj_home',state.home)}
+  state.mode='full';state.qs=buildQuiz();state.myPick={};begin();
+}
+function startRetry(){
+  state.mode='retry';state.qs=shuffle(state.wrong.map(id=>POOL[id]));begin();
+}
+function goHome(){
+  const r=document.querySelector('input[name=home][value="'+state.home+'"]');if(r)r.checked=true;
+  showBest();show('intro');
+}
+buildHomeChips();buildOpts();showBest();parseChallenge();
+$('#startBtn').addEventListener('click',startFull);
+$('#nextBtn').addEventListener('click',next);
+$('#quitBtn').addEventListener('click',()=>{if(confirm('퀴즈를 그만두고 처음으로 돌아갈까요?'))goHome()});
+$('#againBtn').addEventListener('click',startFull);
+$('#homeBtn').addEventListener('click',goHome);
+$('#toNotes').addEventListener('click',()=>{renderNotes('');show('notes')});
+$('#saveImg').addEventListener('click',saveCard);
+$('#copyBtn').addEventListener('click',async()=>{const ok=await copy($('#shareText').value);toast(ok?'도전장 문구를 복사했어요 📋':'복사에 실패했어요. 문구를 직접 선택해 주세요')});
+$('#shareBtn').addEventListener('click',()=>doShare(buildShare()));
+$('#homeSel').addEventListener('change',e=>{state.home=e.target.value;store.set('sdj_home',state.home);renderCompare();updateShare()});
+$('#notesActions').addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='nRetry')startRetry();
+  else if(id==='nShare')doShare(wrongShare());
+  else if(id==='nBack'){renderResult();show('result')}
+  else if(id==='nNew')startFull();
+});
+document.addEventListener('keydown',e=>{
+  if($('#v-quiz').hidden||state.locked||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  const n=+e.key;if(n>=1&&n<=5)answer(REGIONS[n-1].k);
+});
+})();
+</script>
+</body>
+</html>
