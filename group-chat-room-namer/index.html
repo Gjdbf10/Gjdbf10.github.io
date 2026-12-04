@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단톡방 이름 짓기 – 우리 방 이름 뭐로 하지?</title>
+<meta name="description" content="모임 종류와 분위기, 인원수, 키워드만 고르면 단톡방 이름 20개를 바로 만들어 드려요. 채팅방 목록 미리보기, 한 번 탭 복사, 즐겨찾기까지!">
+<meta property="og:title" content="단톡방 이름 짓기 – 우리 방 이름 뭐로 하지?">
+<meta property="og:description" content="'우리 모임' 말고 제대로 된 이름 없을까? 멤버 수와 분위기만 고르면 단톡방 이름 20개가 쏟아집니다 💬✨">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FEE500">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#FEE500; --y-d:#F2D800; --brown:#3A1D1D; --ink:#222; --mute:#6b6b6b;
+  --bg:#FFFBE3; --card:#fff; --line:#efe9c4; --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.hero{background:var(--y);padding:28px 16px 56px;text-align:center;border-radius:0 0 36px 36px}
+.hero h1{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.8rem);margin:6px 0 8px;color:var(--brown)}
+.hero p{max-width:560px;margin:0 auto;color:var(--brown);font-weight:500}
+.hero .logo{font-size:2.6rem;display:inline-block;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+main{max-width:1060px;margin:-34px auto 0;padding:0 14px 40px;display:grid;gap:16px;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"pick" "form" "preview" "results" "favs";}
+main>*{min-width:0}
+@media(min-width:880px){
+  main{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"pick pick" "form preview" "results preview" "favs preview";align-items:start}
+  .preview{position:sticky;top:14px}
+}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 4px 14px rgba(58,29,29,.08);border:1px solid var(--line)}
+h2{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:1.3rem;margin:0 0 10px;color:var(--brown)}
+.pick{grid-area:pick;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pick .lab{font-size:.85rem;font-weight:700;color:var(--mute);width:100%}
+.bubble{position:relative;background:var(--y);color:var(--brown);border-radius:18px 18px 18px 4px;padding:12px 16px;font-weight:700;font-size:1.1rem;border:0;text-align:left;flex:1 1 220px;word-break:keep-all}
+.bubble:hover{background:var(--y-d)}
+.form{grid-area:form}
+.preview{grid-area:preview}
+.results{grid-area:results}
+.favs{grid-area:favs}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:500;transition:.15s}
+.chip input:checked + span{background:var(--y);border-color:var(--brown);font-weight:700;color:var(--brown)}
+.chip input:focus-visible + span{outline:3px solid var(--brown);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=number]{width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--brown);outline:3px solid var(--brown);outline-offset:2px}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;background:var(--y);color:var(--brown);box-shadow:0 3px 0 var(--y-d)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.big{width:100%;font-size:1.1rem;padding:15px}
+.btn.sec{background:#fff;border:2px solid var(--brown);box-shadow:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{flex:1 1 140px}
+.hint{font-size:.85rem;color:var(--mute);margin:0 0 10px}
+ol.names,ul.favlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:stretch;gap:6px;animation:pop .3s ease both}
+.item.noanim{animation:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.item .no{width:26px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--mute);font-weight:700;flex:none}
+.item .nm{flex:1;min-width:0;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px 14px 14px 4px;padding:10px 14px;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;min-height:46px}
+.item .nm:hover{background:#FFF8B8;border-color:var(--y-d)}
+.item .ic{width:46px;flex:none;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:1.1rem}
+.item .ic:hover{background:#FFF8B8}
+.item .ic[aria-pressed=true]{background:var(--y);border-color:var(--brown)}
+.phone{background:#fff;border-radius:26px;border:3px solid var(--brown);overflow:hidden}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700;background:#fff;border-bottom:1px solid #eee}
+.phone .bar b{font-size:1.15rem}
+.chatrow{display:flex;gap:12px;padding:12px 14px;align-items:center}
+.chatrow.sel{background:#FFF6A8}
+.av{width:48px;height:48px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex:none}
+.cm{flex:1;min-width:0}
+.cm .t{display:flex;gap:6px;align-items:baseline;min-width:0}
+.cm .t strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.98rem;min-width:0}
+.cm .t small{color:#767676;flex:none}
+.cm p{margin:0;color:var(--mute);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:.72rem;color:#767676;flex:none}
+.badge{background:#D93025;color:#fff;border-radius:999px;padding:1px 7px;font-weight:700;font-size:.72rem}
+.empty{color:var(--mute);margin:0}
+#fav-h:focus{outline:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--brown);color:#fff;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9;font-weight:500;max-width:90vw;overflow-wrap:anywhere}
+#toast.on{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:22px 14px 30px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo" aria-hidden="true">💬</div>
+  <h1>단톡방 이름 짓기</h1>
+  <p>'우리 모임' 말고 제대로 된 이름 없을까? 모임 종류와 분위기만 고르면 단톡방 이름 20개가 쏟아져요 ✨</p>
+</header>
+
+<main>
+  <section class="card pick" aria-labelledby="pick-h">
+    <div class="lab" id="pick-h">🎲 오늘의 추천 이름</div>
+    <button class="bubble" id="pickName" type="button" aria-label="오늘의 추천 이름, 탭하면 복사">…</button>
+    <button class="btn sec" id="pickAgain" type="button">다른 걸로 🎲</button>
+  </section>
+
+  <section class="card form" aria-labelledby="form-h">
+    <h2 id="form-h">1. 우리 방 정보 고르기</h2>
+    <form id="form" autocomplete="off">
+      <fieldset><legend>모임 종류</legend><div class="chips" id="catChips"></div></fieldset>
+      <fieldset><legend>분위기</legend><div class="chips" id="moodChips"></div></fieldset>
+      <div class="row2">
+        <div><label class="f" for="num">인원수 (명)</label><input type="number" id="num" min="2" max="999" value="4" inputmode="numeric"></div>
+        <div><label class="f" for="kw">키워드 1개 (선택)</label><input type="text" id="kw" maxlength="8" placeholder="예: 치킨, 제주, 롤"></div>
+      </div>
+      <button class="btn big" type="submit">이름 20개 뽑기 💬</button>
+    </form>
+  </section>
+
+  <aside class="card preview" aria-labelledby="pv-h">
+    <h2 id="pv-h">2. 채팅방 목록 미리보기</h2>
+    <div class="phone" id="phone">
+      <div class="bar"><b>채팅</b><span aria-hidden="true">🔍 ➕ ⚙️</span></div>
+      <div id="rows" aria-live="polite"></div>
+    </div>
+    <p class="hint" style="margin-top:10px">📸 이 카드를 캡처해서 친구들에게 보여주세요!</p>
+  </aside>
+
+  <section class="card results" aria-labelledby="res-h">
+    <h2 id="res-h">3. 추천 이름</h2>
+    <p class="hint">이름을 탭하면 복사돼요 · 👁 미리보기 · ☆ 즐겨찾기</p>
+    <ol class="names" id="names"></ol>
+    <div class="actions">
+      <button class="btn" id="again" type="button">🔄 다시 뽑기</button>
+      <button class="btn sec" id="share" type="button">🗳️ 단톡방에 투표 공유</button>
+    </div>
+  </section>
+
+  <section class="card favs" aria-labelledby="fav-h">
+    <h2 id="fav-h" tabindex="-1">⭐ 내 즐겨찾기</h2>
+    <ul class="favlist" id="favs"></ul>
+    <p class="empty" id="favEmpty">아직 없어요. 마음에 드는 이름의 ☆를 눌러보세요.</p>
+  </section>
+</main>
+
+<footer>© 2026 단톡방 이름 짓기 · 서버 없이 브라우저에서만 동작해요</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const CATS={
+  family:{label:'가족',emoji:'👨‍👩‍👧',bg:'#FFE3A3',n:4,nouns:['가족','패밀리','식구','우리집'],kw:['밥상','웃음','행복','주말'],msg:['오늘 저녁 뭐 먹을까?','사진 올렸어요 📷','다들 집에 언제 와?']},
+  alumni:{label:'동창',emoji:'🎓',bg:'#CFE8FF',n:12,nouns:['동창','친구','동기','멤버'],kw:['추억','교실','매점','졸업'],msg:['야 다음 모임 언제냐','ㅋㅋㅋㅋ 그때 기억나?','다들 살아있냐']},
+  trip:{label:'여행',emoji:'✈️',bg:'#CDF3E4',n:5,nouns:['여행','팟','원정대','탐험대'],kw:['바다','제주','맛집','출발'],msg:['숙소 링크 보냈어요','공항 몇 시에 모여?','일정표 확인 부탁!']},
+  game:{label:'게임',emoji:'🎮',bg:'#E4D6FF',n:5,nouns:['파티','길드','스쿼드','팀'],kw:['한판','랭크','레이드','치킨'],msg:['접속 가능한 사람?','오늘 밤 한 판?','방금 역전각 ㄷㄷ']},
+  couple:{label:'커플',emoji:'💑',bg:'#FFD6E0',n:2,nouns:['커플','우리둘','연인','둘이'],kw:['데이트','사랑','오늘','우리'],msg:['보고싶다 💕','퇴근했어?','주말에 뭐 할까?']},
+  study:{label:'스터디',emoji:'📚',bg:'#E1F0C8',n:4,nouns:['스터디','팀플','열공','학습'],kw:['합격','과제','시험','마감'],msg:['자료 공유드려요','다음 회의 몇 시?','내일까지 제출이에요!']},
+  club:{label:'동호회',emoji:'🏃',bg:'#FFD9B8',n:15,nouns:['동호회','크루','모임','동아리'],kw:['러닝','등산','주말','정모'],msg:['이번 주 정모 공지!','참석 투표 해주세요','회비 입금 확인 부탁']},
+  pet:{label:'반려인',emoji:'🐶',bg:'#FFF0B3',n:6,nouns:['집사','반려','멍냥','보호자'],kw:['산책','간식','털뭉치','댕댕'],msg:['오늘 산책 다녀왔어요 🐾','우리 애 사진 보세요','간식 추천해주세요']}
+};
+const MOODS={
+  funny:{label:'웃긴',e:['😂','🤣','😜','🙃','🤪','💥'],t:[
+    '{k} 지킴이 {n}인조','{k}만 아는 {c}','{c}인데 {k} 안 하면 섭섭 {e}','읽씹 금지 {k}방','{n}명이 {k} 때문에 모였다','{k} 없인 못 살아 {e}','{k} 내놔 {c}','여기 {k} 맛집 아님 {c}','{c} 쓸데없는 말 전문 {e}','알림 999+ {k}방','{k} 하다가 {c} 됨','{k}, 그게 뭔데 {e}','{n}마리 {k} 소굴','{c} 단톡 말고 {k}단','{k} 중독 {c} {e}']},
+  emotional:{label:'감성',e:['🌿','🌙','☁️','🌸','☕','🍃'],t:[
+    '{k}의 계절 {e}','{c}, 그리고 {k}','오늘도 {k} 같은 하루','{k} 한 스푼 {c}','우리가 {k} 하던 날','{n}개의 별, 하나의 {k}','{k} 머무는 자리 {e}','{c}의 온도 {e}','너와 나의 {k} 일기','{k} 다이어리 {e}','소소한 {k} 이야기','{k}빛 {c}','늘 곁에 {c} {e}','{n}가지 {k} 이야기','{k} 같은 {c}']},
+  edgy:{label:'중2병',e:['⚔️','🔥','🐉','🌑','👁️','⚡'],t:[
+    '{k}의 계약자들 {e}','봉인된 {k} 연맹','{c} : 각성한 {n}인','다크 {k} 길드 {e}','{k} 종결자 {e}','금지된 {k}의 서','{n}인의 {k} 결사대','{k} 오브 {c}','흑염룡 {k}단 {e}','이계의 {c} 연합','{k} 걸고 맹세한다','최후의 {k} 전쟁 {e}','{c} 사령부 {e}','{k} 각성 {n}명','심연의 {k} {c}']},
+  classy:{label:'고급진',e:['🥂','✨','🕊️','🖤','🏛️','🎩'],t:[
+    '{k} 클럽 하우스','{k} Society {e}','The {k} Club','{c} Lounge {e}','{k} & Co.','Club {k} · {n}','{c} Salon {e}','{k} Atelier','프라이빗 {k} 라운지','{k} 컬렉티브','No.{n} {k} House','{k} Social Club {e}','{c} 하우스 {e}','Maison {k}','{k} Gallery · {c}']},
+  food:{label:'먹방',e:['🍗','🍕','🍜','🍣','🥩','🍰'],t:[
+    '{k} 먹으러 모인 {c}','{k} 맛집 탐방대 {e}','오늘 뭐 먹지 {k}','{k} 땡기는 {c}','{n}인분 {k} {e}','{k} 한 입만 {e}','{c} 식당 {k} 지점','{k} 시켜 먹자 {e}','배고픈 {c}의 {k} 파티','{k} 존맛 {c}','{k} 무한리필 {e}','{c} 밥친구 {k}','{k} 먹방 {n}총사','{k} 배달 완료 {e}','칼로리는 내일부터 {k}']},
+  retro:{label:'레트로',e:['📼','💾','📟','🕹️','💿','📻'],t:[
+    '{k} 싸이월드 {c}','{k} 다모임 {e}','1999 {k} 클럽','{c} 삐삐 {k}번','{k} 도토리 {n}개','추억의 {k} 오락실 {e}','{k} 버디버디 {e}','{c} 미니홈피','Y2K {k} 하우스','{k} 카세트 테이프 {e}','{k} 90\'s {c}','{c} 방과후 {k} 교실','{k} 엠피쓰리 {e}','{n}인의 {k} 비디오방','{k} 일촌 {c} {e}']}
+};
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function build(catKey,moodKey,kw,n){
+  const cat=CATS[catKey],mood=MOODS[moodKey],set=new Set();
+  const pool=shuffle(mood.t);let tries=0;
+  while(set.size<20&&tries<1500){
+    const tpl=tries<pool.length?pool[tries]:rnd(mood.t);tries++;
+    const k=kw||rnd(cat.kw),emo=rnd(mood.e.concat([cat.emoji])),noun=rnd(cat.nouns);
+    let s=tpl.replace(/\{k\}/g,()=>k).replace(/\{c\}/g,()=>noun).replace(/\{n\}/g,()=>String(n)).replace(/\{e\}/g,()=>emo);
+    if(!/\{e\}/.test(tpl)&&Math.random()<.45)s+=' '+emo;
+    if(s.length<=32)set.add(s.trim());
+  }
+  return [...set];
+}
+
+let state={cat:'family',mood:'funny',names:[],sel:null,selCat:'family'};
+let favs=[];
+try{
+  const raw=JSON.parse(localStorage.getItem('gcrn-favs')||'[]');
+  favs=Array.isArray(raw)?raw.filter(f=>f&&typeof f.name==='string'&&f.name):[];
+}catch(e){favs=[]}
+const saveFavs=()=>{try{localStorage.setItem('gcrn-favs',JSON.stringify(favs))}catch(e){}};
+
+function chips(box,name,obj,def){
+  Object.keys(obj).forEach(key=>{
+    const l=document.createElement('label');l.className='chip';
+    const i=document.createElement('input');i.type='radio';i.name=name;i.value=key;if(key===def)i.checked=true;
+    const sp=document.createElement('span');sp.textContent=(obj[key].emoji?obj[key].emoji+' ':'')+obj[key].label;
+    l.append(i,sp);box.append(l);
+  });
+}
+chips($('#catChips'),'cat',CATS,'family');
+chips($('#moodChips'),'mood',MOODS,'funny');
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('on'),1800)}
+function copy(text){
+  const done=()=>toast('복사했어요 ✅ '+(text.length>40?text.slice(0,40)+'…':text));
+  const fail=()=>toast('복사 실패 😢 직접 선택해 주세요');
+  function fallback(){
+    const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.append(ta);
+    ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch(e){ok=false}
+    ta.remove();
+    ok?done():fail();
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
+}
+const isFav=n=>favs.some(f=>f.name===n);
+function toggleFav(name,cat){
+  if(isFav(name)){favs=favs.filter(f=>f.name!==name);toast('즐겨찾기에서 뺐어요')}
+  else{favs.unshift({name,cat:cat||state.cat});toast('⭐ 즐겨찾기에 담았어요')}
+  saveFavs();renderNames(true);renderFavs();
+}
+function timeStr(){const d=new Date();let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');const ap=h<12?'오전':'오후';h=h%12||12;return ap+' '+h+':'+m}
+
+function row(name,cat,sel,msg,cnt){
+  const d=document.createElement('div');d.className='chatrow'+(sel?' sel':'');
+  d.innerHTML='<div class="av" aria-hidden="true"></div><div class="cm"><div class="t"><strong></strong><small></small></div><p></p></div><div class="rt"><span class="tm"></span><span class="badge"></span></div>';
+  const av=d.querySelector('.av');av.style.background=CATS[cat].bg;av.textContent=CATS[cat].emoji;
+  d.querySelector('strong').textContent=name;
+  d.querySelector('small').textContent=cnt;
+  d.querySelector('p').textContent=msg;
+  d.querySelector('.tm').textContent=timeStr();
+  d.querySelector('.badge').textContent=Math.floor(Math.random()*290)+1;
+  return d;
+}
+function renderPreview(){
+  const box=$('#rows');box.textContent='';
+  if(!state.sel){const p=document.createElement('p');p.className='empty';p.textContent='이름을 뽑으면 여기에 보여요';p.style.padding='16px';box.append(p);return}
+  const cat=CATS[state.selCat]?state.selCat:state.cat;
+  let n=parseInt($('#num').value,10);if(!n||n<2)n=CATS[cat].n;
+  box.append(row(state.sel,cat,true,rnd(CATS[cat].msg),n));
+  const others=state.names.filter(x=>x!==state.sel).slice(0,2);
+  const keys=shuffle(Object.keys(CATS));
+  others.forEach((o,i)=>{const k=keys[i];box.append(row(o,k,false,rnd(CATS[k].msg),Math.floor(Math.random()*20)+2))});
+}
+function select(name,cat){state.sel=name;state.selCat=cat||state.cat;renderPreview()}
+
+function renderNames(noAnim){
+  const ol=$('#names');ol.textContent='';
+  state.names.forEach((name,i)=>{
+    const li=document.createElement('li');li.className='item'+(noAnim===true?' noanim':'');li.style.animationDelay=(i*25)+'ms';
+    const no=document.createElement('span');no.className='no';no.textContent=i+1;no.setAttribute('aria-hidden','true');
+    const nm=document.createElement('button');nm.type='button';nm.className='nm';nm.textContent=name;nm.setAttribute('aria-label',name+' 복사');
+    nm.onclick=()=>{copy(name);select(name)};
+    const pv=document.createElement('button');pv.type='button';pv.className='ic';pv.textContent='👁';pv.setAttribute('aria-label',name+' 미리보기');
+    pv.onclick=()=>{select(name);if(window.innerWidth<880)$('#pv-h').scrollIntoView({behavior:'smooth',block:'center'})};
+    const st=document.createElement('button');st.type='button';st.className='ic';st.dataset.star=i;
+    const on=isFav(name);st.textContent=on?'★':'☆';st.setAttribute('aria-pressed',on?'true':'false');st.setAttribute('aria-label',name+' 즐겨찾기');
+    st.onclick=()=>{toggleFav(name,state.cat);const b=$('#names [data-star="'+i+'"]');if(b)b.focus()};
+    li.append(no,nm,pv,st);ol.append(li);
+  });
+}
+function renderFavs(){
+  const ul=$('#favs');ul.textContent='';
+  $('#favEmpty').hidden=favs.length>0;
+  favs.forEach(f=>{
+    const li=document.createElement('li');li.className='item';
+    const nm=document.createElement('button');nm.type='button';nm.className='nm';nm.textContent=f.name;nm.setAttribute('aria-label',f.name+' 복사');
+    nm.onclick=()=>copy(f.name);
+    const pv=document.createElement('button');pv.type='button';pv.className='ic';pv.textContent='👁';pv.setAttribute('aria-label',f.name+' 미리보기');
+    pv.onclick=()=>{
+      const c=CATS[f.cat]?f.cat:state.cat;
+      state.sel=f.name;state.selCat=c;
+      renderPreview();
+      if(window.innerWidth<880)$('#pv-h').scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    const rm=document.createElement('button');rm.type='button';rm.className='ic';rm.textContent='🗑️';rm.setAttribute('aria-label',f.name+' 삭제');
+    rm.onclick=()=>{toggleFav(f.name);$('#fav-h').focus()};
+    li.append(nm,pv,rm);ul.append(li);
+  });
+}
+function read(){
+  state.cat=document.querySelector('input[name=cat]:checked').value;
+  state.mood=document.querySelector('input[name=mood]:checked').value;
+  let n=parseInt($('#num').value,10);if(!n||n<2)n=2;if(n>999)n=999;$('#num').value=n;
+  return {kw:$('#kw').value.trim(),n};
+}
+function generate(scroll){
+  const {kw,n}=read();
+  state.names=build(state.cat,state.mood,kw,n);
+  state.sel=state.names[0]||null;state.selCat=state.cat;
+  renderNames();renderPreview();
+  if(scroll)$('#res-h').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function dailyPick(){
+  const c=rnd(Object.keys(CATS)),m=rnd(Object.keys(MOODS));
+  const name=build(c,m,'',CATS[c].n)[0]||'우리 단톡방';
+  const b=$('#pickName');
+  b.dataset.name=name;
+  b.textContent=CATS[c].emoji+' '+name;
+  b.setAttribute('aria-label','오늘의 추천 이름 '+name+', 탭하면 복사');
+}
+$('#form').addEventListener('submit',e=>{e.preventDefault();generate(window.innerWidth<880)});
+$('#again').onclick=()=>{generate(false);toast('새로 뽑았어요 🔄')};
+$('#catChips').addEventListener('change',e=>{if(e.target&&CATS[e.target.value])$('#num').value=CATS[e.target.value].n});
+$('#pickAgain').onclick=dailyPick;
+$('#pickName').onclick=()=>{const n=$('#pickName').dataset.name;if(n)copy(n)};
+$('#share').onclick=async()=>{
+  if(!state.names.length)return;
+  const text='우리 단톡방 이름 투표해줘! 🗳️\n'+state.names.slice(0,5).map((n,i)=>(i+1)+'번 '+n).join('\n')+'\n\n'+location.href;
+  if(navigator.share){try{await navigator.share({title:'단톡방 이름 투표',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  copy(text);
+};
+dailyPick();generate(false);renderFavs();
+})();
+</script>
+</body>
+</html>
