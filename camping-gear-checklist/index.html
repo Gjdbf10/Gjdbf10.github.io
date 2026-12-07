@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠핑 짐 싸기 체크리스트 – 빼먹은 거 없지?</title>
+<meta name="description" content="인원, 박수, 계절, 캠핑 스타일만 고르면 맞춤 캠핑 짐 리스트가 10초 만에 완성. 수량 자동 계산, 담당자 배정, 공유까지.">
+<meta property="og:title" content="캠핑 짐 싸기 체크리스트 – 빼먹은 거 없지?">
+<meta property="og:description" content="텐트는 챙겼는데 망치는? 출발 전 '아 맞다!' 3번 줄여드립니다 ⛺✅">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2F6B4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2F6B4F;--g-d:#1f4a36;--g-l:#e3efe7;--paper:#fbf6e9;--paper2:#f3ebd4;--ink:#2b2a26;--mute:#6b675b;
+  --red:#c2452d;--line:#d9cfb0;--amber:#e8a93a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:#e9efe6;line-height:1.55;
+  background-image:radial-gradient(circle at 20% 0,#f4f8f1 0,transparent 50%),radial-gradient(circle at 90% 30%,#dbe8dd 0,transparent 40%)}
+.hand{font-family:'Gaegu','Noto Sans KR',cursive}
+header.hero{background:var(--g);color:#fff;padding:36px 20px 56px;text-align:center;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:#e9efe6;clip-path:polygon(0 100%,8% 30%,16% 100%,24% 20%,34% 100%,44% 40%,54% 100%,64% 10%,74% 100%,84% 35%,92% 100%,100% 50%,100% 100%)}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,6vw,2.6rem);font-weight:900;letter-spacing:-.02em}
+.hero p{margin:0 auto;max-width:560px;font-size:1.05rem;opacity:.95}
+.hero .tent{font-size:2.6rem}
+main{max-width:920px;margin:-24px auto 0;padding:0 14px 40px;position:relative;z-index:2}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 0 var(--line),0 8px 20px rgba(40,60,40,.08)}
+.card h2{margin:0 0 12px;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:.92rem;user-select:none;min-height:40px;display:inline-flex;align-items:center}
+.seg input:checked+label{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.seg input:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--g-l);font-size:1.3rem;cursor:pointer;color:var(--g-d);font-weight:700}
+.stepper button:hover{background:#cfe3d6}
+.stepper output{min-width:56px;text-align:center;font-weight:700}
+.toggle{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--g)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--g);color:#fff;min-height:44px}
+.btn:hover{background:var(--g-d)}
+.btn.ghost{background:#fff;color:var(--g-d);border:1.5px solid var(--g)}
+.btn.ghost:hover{background:var(--g-l)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.warn{background:#fff4dc;border:1.5px dashed var(--amber);}
+.warn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.warn li{background:#fff;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:.92rem;border:1px solid #f0dfb2}
+.warn li.done{opacity:.55;text-decoration:line-through}
+.warn li b{color:var(--red);font-family:'Gaegu','Noto Sans KR',cursive;font-size:1.2rem}
+.progress{position:sticky;top:0;z-index:20;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.bar{height:16px;border-radius:99px;background:var(--paper2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--g),var(--g) 10px,#3b7d5d 10px,#3b7d5d 20px);transition:width .4s}
+.pmeta{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.filters select{padding:8px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:inherit;min-height:40px;max-width:100%}
+#listcard{scroll-margin-top:120px}
+.cat{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.cat summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;background:var(--paper2);border-bottom:1.5px dashed var(--line)}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary .cnt{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--g-d);background:#fff;border-radius:99px;padding:2px 10px}
+.cat.alldone summary .cnt{background:var(--g);color:#fff}
+.items{list-style:none;margin:0;padding:6px 10px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dotted var(--line)}
+.item:last-child{border-bottom:0}
+.chk{position:relative;flex:none;width:40px;height:40px}
+.chk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.chk span{position:absolute;inset:3px;border:2.5px solid var(--g);border-radius:8px;background:#fff;display:grid;place-items:center;font-size:1.3rem;color:var(--red);transition:.15s}
+.chk input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.chk input:checked+span{background:#fdf0ee;border-color:var(--red);transform:rotate(-4deg)}
+.chk.pop input:checked+span{animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
+.chk input:checked+span::after{content:"✔";font-weight:900}
+@keyframes stamp{0%{transform:scale(2) rotate(-25deg);opacity:0}60%{transform:scale(.88) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(-4deg)}}
+.name{flex:1;min-width:0;font-size:1rem;word-break:keep-all;cursor:pointer}
+.name .qty{font-family:'Gaegu','Noto Sans KR',cursive;font-weight:700;font-size:1.15rem;color:var(--g-d);background:var(--g-l);border-radius:6px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.name .tag{font-size:.7rem;background:var(--amber);color:#4a3200;border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:700;vertical-align:middle}
+.item.checked .name{text-decoration:line-through;text-decoration-color:var(--red);color:var(--mute)}
+.who{max-width:104px;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:.85rem;min-height:36px}
+.del{border:0;background:none;color:var(--mute);font-size:1.1rem;cursor:pointer;width:40px;height:40px;border-radius:8px;flex:none}
+.del:hover{background:#f6dcd6;color:var(--red)}
+@media(max-width:480px){
+  .item{flex-wrap:wrap}
+  .del{order:3}
+  .who{order:4;max-width:none;flex:none;width:calc(100% - 50px);margin-left:50px}
+}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}
+.addrow input[type=text]{flex:1;min-width:140px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;min-height:44px}
+.addrow select{padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;min-height:44px;max-width:100%}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--g-l);border-radius:99px;padding:4px 6px 4px 12px;display:inline-flex;gap:4px;align-items:center;font-size:.9rem}
+.chip button{border:0;background:none;cursor:pointer;font-size:1rem;color:var(--mute);min-width:32px;min-height:32px}
+.empty{text-align:center;padding:30px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:50;font-weight:500;max-width:90vw;pointer-events:none;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.confetti{text-align:center;font-size:1.2rem;font-weight:900;color:var(--g-d);display:none;padding:10px}
+.confetti.show{display:block}
+footer{text-align:center;padding:22px 14px 30px;color:var(--mute);font-size:.82rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{header,.card:not(#listcard),.progress,.addrow,.del,.who,.toast,.confetti,footer{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tent" aria-hidden="true">⛺</div>
+  <h1>캠핑 짐 싸기 체크리스트</h1>
+  <p class="hand" style="font-size:1.35rem">텐트는 챙겼는데 망치는? 출발 전 '아 맞다!' 3번 줄여드립니다 ✅</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="setup-h">
+    <h2 id="setup-h">🧭 우리 캠핑은 어떤가요?</h2>
+    <div class="grid c2">
+      <div>
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:6px" id="lb-style">캠핑 스타일</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lb-style">
+          <input type="radio" name="style" id="s1" value="auto" checked><label for="s1">🚙 오토캠핑</label>
+          <input type="radio" name="style" id="s2" value="back"><label for="s2">🎒 백패킹</label>
+          <input type="radio" name="style" id="s3" value="glam"><label for="s3">✨ 글램핑</label>
+          <input type="radio" name="style" id="s4" value="car"><label for="s4">🚐 차박</label>
+        </div>
+      </div>
+      <div>
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:6px" id="lb-season">계절</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lb-season">
+          <input type="radio" name="season" id="m1" value="spring" checked><label for="m1">🌸 봄·가을</label>
+          <input type="radio" name="season" id="m2" value="summer"><label for="m2">☀️ 여름</label>
+          <input type="radio" name="season" id="m3" value="winter"><label for="m3">❄️ 겨울</label>
+        </div>
+      </div>
+      <div>
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:6px" id="lb-ppl">인원</span>
+        <div class="stepper" role="group" aria-labelledby="lb-ppl">
+          <button type="button" data-step="people" data-d="-1" aria-label="인원 줄이기">−</button>
+          <output id="peopleOut" aria-live="polite">4명</output>
+          <button type="button" data-step="people" data-d="1" aria-label="인원 늘리기">+</button>
+        </div>
+      </div>
+      <div>
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:6px" id="lb-nights">박수</span>
+        <div class="stepper" role="group" aria-labelledby="lb-nights">
+          <button type="button" data-step="nights" data-d="-1" aria-label="박수 줄이기">−</button>
+          <output id="nightsOut" aria-live="polite">1박</output>
+          <button type="button" data-step="nights" data-d="1" aria-label="박수 늘리기">+</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="kids"> 👶 아이 동반</label>
+      <label class="toggle"><input type="checkbox" id="pet"> 🐶 반려동물 동반</label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="genBtn" type="button">✨ 맞춤 리스트 만들기</button>
+      <span class="hand" style="color:var(--mute);font-size:1.1rem">옵션을 바꾸면 체크·담당자 정보는 유지돼요</span>
+    </div>
+  </section>
+
+  <section class="card warn" aria-labelledby="top-h">
+    <h2 id="top-h">⚠️ 깜빡하기 쉬운 것 TOP 10</h2>
+    <ul id="topList"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="mem-h">
+    <h2 id="mem-h">👥 누가 챙길까? 멤버</h2>
+    <form class="addrow" id="memForm">
+      <label class="sr" for="memName">멤버 이름</label>
+      <input type="text" id="memName" placeholder="이름 입력 (예: 민수)" maxlength="10">
+      <button class="btn ghost" type="submit">멤버 추가</button>
+    </form>
+    <div class="members" id="members" aria-live="polite"></div>
+  </section>
+
+  <div class="progress" id="progress">
+    <div class="pmeta"><span id="pText">0 / 0 챙김</span><span id="pPct">0%</span></div>
+    <div class="bar" role="progressbar" aria-label="전체 준비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+    <div class="filters">
+      <label for="viewWho" class="sr">담당자별 보기</label>
+      <select id="viewWho"></select>
+      <label class="toggle" style="min-height:40px"><input type="checkbox" id="hideDone"> 남은 것만</label>
+    </div>
+  </div>
+  <div class="confetti" id="confetti" role="status">🎉 모두 챙겼어요! 안전하게 다녀오세요 🏕️</div>
+
+  <section id="listcard" aria-label="짐 리스트"><div id="list"></div></section>
+
+  <section class="card" aria-labelledby="add-h">
+    <h2 id="add-h">➕ 내 항목 추가</h2>
+    <form class="addrow" id="addForm">
+      <label class="sr" for="addName">항목 이름</label>
+      <input type="text" id="addName" placeholder="예: 보드게임" maxlength="30" required>
+      <label class="sr" for="addCat">카테고리</label>
+      <select id="addCat"></select>
+      <button class="btn" type="submit">추가</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="share-h">
+    <h2 id="share-h">📤 공유하고 저장하기</h2>
+    <div class="row">
+      <button class="btn" id="copyText" type="button">📋 텍스트 복사 (카톡용)</button>
+      <button class="btn ghost" id="copyLink" type="button">🔗 링크 복사</button>
+      <button class="btn ghost" id="saveImg" type="button">🖼️ 이미지 저장</button>
+      <button class="btn ghost" id="resetChk" type="button">↺ 체크 초기화</button>
+    </div>
+    <p class="hand" style="margin:10px 0 0;color:var(--mute);font-size:1.1rem">링크에는 옵션, 추가 항목, 멤버와 담당자가 담겨요. 친구가 열면 같은 리스트가 만들어져요.</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> 캠핑 짐 체크 · 빼먹은 거 없지? 🌲</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const KEY='campChecklist.v1';
+const CATS=[
+ {id:'tent',n:'텐트·쉘터',e:'⛺'},{id:'sleep',n:'취침',e:'🛌'},{id:'cook',n:'요리·식기',e:'🍳'},
+ {id:'food',n:'식량·음료',e:'🥩'},{id:'light',n:'조명·전기',e:'🔦'},{id:'safe',n:'안전·비상',e:'🩹'},
+ {id:'hyg',n:'위생·세면',e:'🧴'},{id:'etc',n:'기타',e:'🎒'}
+];
+/* t: 표시 이름, k: 리스트에서 찾을 키워드 */
+const TOP=[
+ {t:'망치(팩 다운용)',k:['망치']},{t:'멀티탭·연장선',k:['멀티탭']},{t:'쓰레기봉투',k:['쓰레기봉투']},
+ {t:'라이터·토치',k:['라이터']},{t:'장갑',k:['장갑']},{t:'가위·칼',k:['가위']},
+ {t:'물티슈',k:['물티슈']},{t:'여분 팩·스트링',k:['팩·폴']},{t:'보조배터리',k:['보조배터리']},{t:'휴지',k:['휴지']}
+];
+const state={opt:{style:'auto',season:'spring',people:4,nights:1,kids:false,pet:false},checked:{},who:{},custom:[],members:[],removed:[]};
+let view='all',popId=null;
+const closed=new Set();
+const validCat=c=>CATS.some(x=>x.id===c);
+
+function cleanOpt(o){
+ o=o&&typeof o==='object'?o:{};
+ const d={style:'auto',season:'spring',people:4,nights:1,kids:false,pet:false};
+ if(['auto','back','glam','car'].includes(o.style))d.style=o.style;
+ if(['spring','summer','winter'].includes(o.season))d.season=o.season;
+ d.people=Math.min(20,Math.max(1,parseInt(o.people,10)||4));
+ d.nights=Math.min(14,Math.max(1,parseInt(o.nights,10)||1));
+ d.kids=!!o.kids;d.pet=!!o.pet;
+ return d;
+}
+
+/* 항목 생성 */
+function build(o){
+ const p=o.people,n=o.nights,auto=o.style==='auto',back=o.style==='back',glam=o.style==='glam',car=o.style==='car';
+ const w=o.season==='winter',s=o.season==='summer';
+ const L=[];
+ const add=(id,c,name,qty,cond=true,tag)=>{if(cond)L.push({id,c,name,qty,tag})};
+ // 텐트
+ add('tent1','tent','텐트 본체+플라이',Math.max(1,Math.ceil(p/(back?2:4)))+'동',!glam&&!car);
+ add('tent2','tent','그라운드시트(footprint)','1장',!glam&&!car);
+ add('tent3','tent','팩·폴·스트링 세트','1세트',!glam&&!car);
+ add('hammer','tent','망치(팩 다운용)','1개',auto,'깜빡주의');
+ add('tarp','tent','타프·렉타','1세트',auto);
+ add('tarpb','tent','경량 타프','1장',back);
+ add('table','tent','테이블',Math.ceil(p/4)+'개',auto);
+ add('chair','tent','캠핑 의자',p+'개',auto||glam);
+ add('chairb','tent','경량 의자',p+'개',back);
+ add('carmat','tent','차박 매트·창문 가림막','1세트',car);
+ add('glam1','tent','실내 슬리퍼·여벌 양말','1켤레×'+p,glam);
+ // 취침
+ add('bag','sleep','침낭',p+'개',!glam);
+ add('mat','sleep','매트·에어매트',p+'개',!glam);
+ add('pillow','sleep','베개',p+'개',!back);
+ add('blank','sleep','담요',Math.ceil(p/2)+'장',!back);
+ add('heat','sleep','핫팩·전기담요','핫팩 '+(p*2*n)+'개',w);
+ add('liner','sleep','침낭 라이너',p+'개',back||w);
+ add('fan','sleep','휴대용 선풍기','1대',s);
+ add('net','sleep','모기장·모기향/기피제','1세트',s);
+ add('heater','sleep','난로·연료','1세트',w&&!back);
+ // 요리
+ add('burner','cook','버너·스토브','1대',true);
+ add('gas','cook','가스 캔',Math.max(1,Math.ceil(p*n/4+(w?1:0)))+'통');
+ add('cook','cook','코펠·냄비','1세트');
+ add('pan','cook','프라이팬','1개',!back);
+ add('grill','cook','그릴·석쇠','1세트',auto);
+ add('wood','cook','장작',Math.max(1,Math.ceil(n*(w?2.5:1.5)))+'망',auto);
+ add('fire','cook','화로대·착화제','1세트',auto&&!s);
+ add('dish','cook','식기(그릇·수저·컵)',p+'인분');
+ add('knife','cook','칼·도마·가위','1세트',!back);
+ add('foil','cook','호일·지퍼백·키친타월','1세트');
+ add('wash','cook','설거지 세트(세제·수세미)','1세트');
+ add('lighter','cook','라이터·토치','2개',true,'깜빡주의');
+ add('glove','cook','내열 장갑','1켤레',!back);
+ // 식량
+ add('water','food','식수',Math.ceil(p*2*n+p)+'L');
+ add('rice','food','쌀·햇반',p*(n+1)+'개');
+ add('meat','food','고기·메인 식재료',Number((p*(n+1)*0.4).toFixed(1))+'kg',!back);
+ add('veg','food','채소·과일','1봉지',!back);
+ add('snack','food','간식',p+'인분');
+ add('cool','food','쿨러박스+아이스팩',(s?2:1)+'개',!back);
+ add('ice','food','얼음',(s?2:1)*Math.ceil(n)+'kg',s&&!back);
+ add('coffee','food','커피·차·컵라면','1세트');
+ add('drink','food','음료·맥주',p*n*2+'개',!back);
+ add('seas','food','양념(소금·후추·기름)','1세트');
+ // 조명전기
+ add('lantern','light','랜턴',(auto||glam?2:1)+'개');
+ add('head','light','헤드랜턴',p+'개');
+ add('cord','light','멀티탭·연장선','1개',auto||car,'깜빡주의');
+ add('pb','light','보조배터리',Math.ceil(p/2)+'개');
+ add('charge','light','충전기·케이블','1세트');
+ add('bat','light','여분 건전지','1세트');
+ // 안전
+ add('aid','safe','구급약품(밴드·소독·화상연고)','1세트');
+ add('ext','safe','소화기·방화포','1개',auto||car);
+ add('co','safe','일산화탄소 경보기','1개',w||car);
+ add('bug','safe','벌레 퇴치·벌레 물린 데 약','1세트',!w);
+ add('sun','safe','선크림·모자',p+'세트',!w);
+ add('rain','safe','우비·방수커버',p+'개');
+ add('knifeS','safe','멀티툴·로프','1개');
+ add('warm','safe','방한복·핫팩',p+'벌',w);
+ add('ice2','safe','쿨링타월·쿨토시',p+'개',s);
+ // 위생
+ add('trash','hyg','쓰레기봉투',Math.max(3,Math.ceil(p*n*1.5))+'장',true,'깜빡주의');
+ add('tissue','hyg','휴지·물티슈','2롤+2팩');
+ add('tooth','hyg','칫솔·치약·세안',p+'세트');
+ add('towel','hyg','수건',p*(n>1?2:1)+'장');
+ add('shower','hyg','샤워용품·여벌옷',p+'세트',n>1);
+ add('porta','hyg','휴대용 변기·여성용품','1세트',back);
+ add('hand','hyg','손소독제','1개');
+ // 기타
+ add('knot','etc','장갑·작업장갑','1켤레',auto,'깜빡주의');
+ add('wagon','etc','웨건·캐리어','1대',auto&&p>=3);
+ add('pack','etc','배낭(50L 이상)',p+'개',back);
+ add('map','etc','지도·오프라인 지도 저장','1회',back);
+ add('kidT','etc','아이 장난감·놀이도구','1세트',o.kids);
+ add('kidM','etc','아이 여벌옷·기저귀·상비약','2세트',o.kids);
+ add('kidL','etc','아이용 안전 랜턴·구명조끼','1개',o.kids);
+ add('petF','etc','반려동물 사료·물그릇',(n+1)+'일분',o.pet);
+ add('petL','etc','리드줄·배변봉투','1세트',o.pet);
+ add('petB','etc','반려동물 침구·진드기 방지','1세트',o.pet);
+ add('game','etc','보드게임·카드','1개',!back);
+ add('res','etc','예약 확인서·현금·신분증','1세트');
+ return L;
+}
+
+function allItems(){
+ const base=build(state.opt).filter(i=>!state.removed.includes(i.id));
+ const cus=state.custom.map(c=>({id:c.id,c:c.c,name:c.name,qty:'',custom:true}));
+ return base.concat(cus);
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function b64enc(obj){
+ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64dec(s){
+ s=decodeURIComponent(s).replace(/-/g,'+').replace(/_/g,'/');
+ while(s.length%4)s+='=';
+ return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY));
+  if(d&&d.opt){
+   state.opt=cleanOpt(d.opt);
+   if(d.checked&&typeof d.checked==='object')state.checked=d.checked;
+   if(d.who&&typeof d.who==='object')state.who=d.who;
+   if(Array.isArray(d.members))state.members=d.members.filter(m=>typeof m==='string');
+   if(Array.isArray(d.removed))state.removed=d.removed.filter(m=>typeof m==='string');
+   if(Array.isArray(d.custom))state.custom=d.custom.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&validCat(c.c));
+  }
+ }catch(e){}
+ try{
+  const h=location.hash.slice(1);
+  if(h.startsWith('c=')){
+   const d=b64dec(h.slice(2));
+   state.opt=cleanOpt(d.o);
+   state.custom=(Array.isArray(d.u)?d.u:[]).filter(x=>Array.isArray(x)&&validCat(x[0])&&typeof x[1]==='string'&&x[1].trim()).slice(0,100).map((x,i)=>({id:'ux'+i,c:x[0],name:x[1].slice(0,30)}));
+   state.members=(Array.isArray(d.m)?d.m:[]).filter(m=>typeof m==='string'&&m.trim()).map(m=>m.slice(0,10)).slice(0,30);
+   state.removed=Array.isArray(d.r)?d.r.filter(x=>typeof x==='string'):[];
+   state.checked={};state.who={};
+   if(d.w&&typeof d.w==='object')Object.keys(d.w).forEach(k=>{const m=state.members[d.w[k]];if(m)state.who[k]=m});
+   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+   toast('공유받은 리스트를 불러왔어요 🎒');
+  }
+ }catch(e){}
+}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+function syncOpts(){
+ const o=state.opt;
+ const a=document.querySelector('input[name=style][value="'+o.style+'"]');if(a)a.checked=true;
+ const b=document.querySelector('input[name=season][value="'+o.season+'"]');if(b)b.checked=true;
+ $('#peopleOut').textContent=o.people+'명';$('#nightsOut').textContent=o.nights+'박';
+ $('#kids').checked=o.kids;$('#pet').checked=o.pet;
+}
+
+function renderTop(){
+ const items=allItems();
+ $('#topList').innerHTML=TOP.map((t,i)=>{
+  const ms=items.filter(x=>t.k.some(k=>x.name.includes(k)));
+  const done=ms.length>0&&ms.every(x=>state.checked[x.id]);
+  return `<li class="${done?'done':''}"><b>${i+1}</b><span>${esc(t.t)}${ms.length?'':' <small>(리스트에 추가해보세요)</small>'}${done?'<span class="sr"> 챙김 완료</span>':''}</span></li>`;
+ }).join('');
+}
+
+function renderMembers(){
+ $('#members').innerHTML=state.members.length?state.members.map((m,i)=>`<span class="chip">${esc(m)}<button type="button" data-rm="${i}" aria-label="${esc(m)} 삭제">✕</button></span>`).join(''):'<span class="hand" style="color:var(--mute);font-size:1.1rem">멤버를 추가하면 항목마다 담당자를 정할 수 있어요</span>';
+ const sel=$('#viewWho'),cur=view;
+ sel.innerHTML='<option value="all">👀 전체 보기</option><option value="none">🙋 담당자 미정</option>'+state.members.map(m=>`<option value="w:${esc(m)}">${esc(m)} 담당</option>`).join('');
+ sel.value=[...sel.options].some(o=>o.value===cur)?cur:'all';view=sel.value;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function render(){
+ const items=allItems(),hide=$('#hideDone').checked;
+ let html='';
+ CATS.forEach(c=>{
+  const all=items.filter(i=>i.c===c.id);if(!all.length)return;
+  const done=all.filter(i=>state.checked[i.id]).length;
+  const vis=all.filter(i=>{
+   if(hide&&state.checked[i.id])return false;
+   const w=state.who[i.id]||'';
+   if(view==='all')return true;
+   if(view==='none')return !w;
+   return 'w:'+w===view;
+  });
+  if(!vis.length&&view!=='all')return;
+  html+=`<details class="cat ${done===all.length?'alldone':''}" data-cat="${c.id}"${closed.has(c.id)?'':' open'}><summary><span aria-hidden="true">${c.e}</span>${c.n}<span class="cnt"><span aria-hidden="true">${done}/${all.length}</span><span class="sr">${all.length}개 중 ${done}개 챙김</span></span></summary><ul class="items">`+
+  vis.map(i=>{
+   const w=state.who[i.id]||'';
+   const o=['<option value="">담당 미정</option>'].concat(state.members.map(m=>`<option value="${esc(m)}"${m===w?' selected':''}>${esc(m)}</option>`)).join('');
+   return `<li class="item ${state.checked[i.id]?'checked':''}"><span class="chk${popId===i.id?' pop':''}"><input type="checkbox" id="k_${i.id}" data-id="${i.id}" ${state.checked[i.id]?'checked':''}><span aria-hidden="true"></span></span>
+   <label class="name" for="k_${i.id}">${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}${i.tag?`<span class="tag">${i.tag}</span>`:''}</label>
+   ${state.members.length?`<select class="who" data-who="${i.id}" aria-label="${esc(i.name)} 담당자">${o}</select>`:''}
+   <button type="button" class="del" data-del="${i.id}" aria-label="${esc(i.name)} 삭제">🗑</button></li>`;
+  }).join('')+(vis.length?'':'<li class="empty">다 챙겼어요 👍</li>')+`</ul></details>`;
+ });
+ popId=null;
+ $('#list').innerHTML=html||'<div class="card empty">표시할 항목이 없어요.</div>';
+ const tot=items.length,dn=items.filter(i=>state.checked[i.id]).length,pct=tot?Math.round(dn/tot*100):0;
+ $('#pText').textContent=`${dn} / ${tot} 챙김`;$('#pPct').textContent=pct+'%';
+ $('#barFill').style.width=pct+'%';$('#barWrap').setAttribute('aria-valuenow',pct);
+ $('#confetti').classList.toggle('show',tot>0&&dn===tot);
+ renderTop();
+}
+
+/* 렌더 + 포커스/스크롤 유지 */
+function renderKeep(){
+ const ae=document.activeElement;let q=null;
+ if(ae&&ae.dataset&&$('#list').contains(ae)){
+  if(ae.dataset.id)q='[data-id="'+ae.dataset.id+'"]';
+  else if(ae.dataset.who)q='[data-who="'+ae.dataset.who+'"]';
+ }
+ const y=window.scrollY;
+ render();
+ if(q){const n=$(q);if(n)n.focus({preventScroll:true})}
+ window.scrollTo({top:y,left:0,behavior:'instant'});
+}
+function smoothTo(el){
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+
+/* 이벤트 */
+document.addEventListener('toggle',e=>{
+ const d=e.target;
+ if(d&&d.matches&&d.matches('details.cat')){if(d.open)closed.delete(d.dataset.cat);else closed.add(d.dataset.cat)}
+},true);
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-step]');
+ if(st){const k=st.dataset.step,d=+st.dataset.d,o=state.opt;
+  if(k==='people')o.people=Math.min(20,Math.max(1,o.people+d));else o.nights=Math.min(14,Math.max(1,o.nights+d));
+  syncOpts();save();render();return}
+ const rm=e.target.closest('[data-rm]');
+ if(rm){const m=state.members.splice(+rm.dataset.rm,1)[0];Object.keys(state.who).forEach(k=>{if(state.who[k]===m)delete state.who[k]});save();renderMembers();render();return}
+ const del=e.target.closest('[data-del]');
+ if(del){const id=del.dataset.del;
+  if(id.startsWith('u'))state.custom=state.custom.filter(c=>c.id!==id);else if(!state.removed.includes(id))state.removed.push(id);
+  delete state.checked[id];delete state.who[id];save();renderKeep();toast('항목을 삭제했어요');return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('[data-id]')){
+  if(t.checked){state.checked[t.dataset.id]=true;popId=t.dataset.id}else delete state.checked[t.dataset.id];
+  save();renderKeep();return}
+ if(t.matches('[data-who]')){if(t.value)state.who[t.dataset.who]=t.value;else delete state.who[t.dataset.who];save();renderKeep();return}
+ if(t.name==='style'||t.name==='season'){state.opt[t.name]=t.value;save();render();return}
+ if(t.id==='kids'||t.id==='pet'){state.opt[t.id]=t.checked;save();render();return}
+ if(t.id==='viewWho'){view=t.value;render();return}
+ if(t.id==='hideDone')render();
+});
+$('#genBtn').onclick=()=>{state.removed=[];save();render();toast(`${state.opt.people}명 ${state.opt.nights}박 리스트 완성! 🎉`);smoothTo($('#listcard'))};
+$('#memForm').onsubmit=e=>{e.preventDefault();const v=$('#memName').value.trim();
+ if(!v)return;if(state.members.includes(v)){toast('이미 있는 이름이에요');return}
+ if(state.members.length>=30){toast('멤버는 30명까지 추가할 수 있어요');return}
+ state.members.push(v);$('#memName').value='';save();renderMembers();render()};
+$('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#addName').value.trim();if(!v)return;
+ state.custom.push({id:'u'+Date.now(),c:$('#addCat').value,name:v});$('#addName').value='';save();render();toast('추가했어요 ✍️')};
+$('#resetChk').onclick=()=>{if(confirm('모든 체크를 초기화할까요?')){state.checked={};save();render()}};
+
+function asText(){
+ const items=allItems(),o=state.opt;
+ const sn={auto:'오토캠핑',back:'백패킹',glam:'글램핑',car:'차박'}[o.style],se={spring:'봄·가을',summer:'여름',winter:'겨울'}[o.season];
+ let t=`⛺ 캠핑 짐 체크리스트\n${sn} · ${se} · ${o.people}명 ${o.nights}박${o.kids?' · 아이동반':''}${o.pet?' · 반려동물':''}\n`;
+ CATS.forEach(c=>{const a=items.filter(i=>i.c===c.id);if(!a.length)return;
+  t+=`\n${c.e} ${c.n}\n`+a.map(i=>`${state.checked[i.id]?'✅':'⬜'} ${i.name}${i.qty?' ('+i.qty+')':''}${state.who[i.id]?' → '+state.who[i.id]:''}`).join('\n')+'\n'});
+ return t;
+}
+function copy(txt,msg){
+ const fallback=()=>{
+  const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')?toast(msg):toast('복사에 실패했어요')}catch(e){toast('복사에 실패했어요')}
+  ta.remove();
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(msg),fallback)}
+ else fallback();
+}
+$('#copyText').onclick=()=>copy(asText(),'텍스트를 복사했어요. 단톡방에 붙여넣기!');
+$('#copyLink').onclick=()=>{
+ const customIdx={};state.custom.forEach((c,i)=>{customIdx[c.id]='ux'+i});
+ const w={};
+ Object.keys(state.who).forEach(k=>{
+  const idx=state.members.indexOf(state.who[k]);if(idx<0)return;
+  if(k.startsWith('u')){if(customIdx[k])w[customIdx[k]]=idx}else w[k]=idx;
+ });
+ const d={o:state.opt,u:state.custom.map(c=>[c.c,c.name]),m:state.members,r:state.removed,w:w};
+ let enc;
+ try{enc=b64enc(d)}catch(e){toast('링크를 만들지 못했어요');return}
+ copy(location.href.split('#')[0]+'#c='+enc,'링크를 복사했어요 🔗');
+};
+$('#saveImg').onclick=()=>{
+ const FONT='20px "Noto Sans KR",sans-serif',lh=30,pad=30,W=720,r=2,maxW=W-pad*2;
+ const raw=asText().split('\n');
+ const m=document.createElement('canvas').getContext('2d');
+ const lines=[];
+ raw.forEach((l,idx)=>{
+  const b=idx===0;m.font=(b?'bold ':'')+FONT;
+  let cur='';
+  for(const ch of l){
+   if(cur&&m.measureText(cur+ch).width>maxW){lines.push({t:cur,b});cur='   '+ch}else cur+=ch;
+  }
+  lines.push({t:cur,b});
+ });
+ const H=lines.length*lh+pad*2;
+ const cv=document.createElement('canvas');cv.width=W*r;cv.height=H*r;
+ const x=cv.getContext('2d');x.scale(r,r);
+ x.fillStyle='#fbf6e9';x.fillRect(0,0,W,H);
+ x.fillStyle='#2F6B4F';x.fillRect(0,0,W,8);
+ x.textBaseline='middle';
+ lines.forEach((l,i)=>{x.fillStyle=l.b?'#2F6B4F':'#2b2a26';x.font=(l.b?'bold ':'')+FONT;x.fillText(l.t,pad,pad+i*lh+lh/2)});
+ const a=document.createElement('a');a.download='camping-checklist.png';a.href=cv.toDataURL('image/png');
+ document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요 🖼️');
+};
+
+/* 같은 탭에서 공유 링크(#c=...)로 해시만 바뀌는 경우 처리 */
+window.addEventListener('hashchange',()=>{
+ if(location.hash.startsWith('#c=')){load();view='all';syncOpts();renderMembers();render();save()}
+});
+
+/* init */
+$('#yr').textContent=new Date().getFullYear();
+$('#addCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.e} ${c.n}</option>`).join('');
+load();syncOpts();renderMembers();render();save();
+})();
+</script>
+</body>
+</html>
