@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냉장고 문 닫기 – 장바구니 기억력 게임</title>
+<meta name="description" content="장바구니 속 물건을 5초 보여주고 사라집니다. 빠진 물건과 위치를 맞혀 보세요! 금붕어부터 코끼리까지 기억력 등급 카드로 친구에게 도전장을 보내는 1분 미니게임.">
+<meta property="og:title" content="냉장고 문 닫기 – 장바구니 기억력 게임">
+<meta property="og:description" content="대파는 어디 갔을까요? 나는 금붕어일까 코끼리일까? 1분 기억력 게임으로 친구와 대결해 보세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FF7A59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#FF7A59; --pd:#C93D1F; --ink:#3b2218; --soft:#7a5a4c;
+  --bg:#FFF3E3; --card:#fff; --line:#FFD9C7;
+  --mint:#CFF0E0; --mintd:#1f7a52; --yellow:#FFE69A; --pink:#FFD6DD; --red:#FFC9C0;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5;
+  background:
+    radial-gradient(circle at 12% 8%, #ffe0cf 0 90px, transparent 91px),
+    radial-gradient(circle at 92% 22%, #d9f3e6 0 70px, transparent 71px),
+    radial-gradient(circle at 80% 92%, #ffe9a8 0 100px, transparent 101px),
+    var(--bg);
+  background-attachment:fixed;
+}
+.app{max-width:540px; margin:0 auto; padding:16px 14px 28px}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400; margin:0}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+[hidden]{display:none!important}
+.card{background:var(--card); border:3px solid var(--ink); border-radius:var(--r); box-shadow:0 5px 0 var(--ink); padding:18px}
+.flyer{
+  text-align:center; background:var(--p); color:var(--ink); border:3px solid var(--ink);
+  border-radius:var(--r); box-shadow:0 5px 0 var(--ink); padding:22px 16px 20px; position:relative; margin-bottom:18px;
+}
+.flyer .badge{display:inline-block; background:var(--yellow); border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; transform:rotate(-3deg)}
+.flyer h1{font-size:clamp(1.9rem,8vw,2.5rem); line-height:1.15; margin:10px 0 6px}
+.flyer p{margin:0; font-weight:500}
+.bounce{display:inline-block; animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.btn{
+  display:block; width:100%; background:var(--p); color:var(--ink); border:3px solid var(--ink); border-radius:16px;
+  padding:13px 16px; font-family:"Jua",sans-serif; font-size:1.2rem; box-shadow:0 4px 0 var(--ink); transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--ink)}
+.btn.sub{background:#fff}
+.btn.mint{background:var(--mint)}
+.btn.small{font-size:1rem; padding:9px 12px}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.stack{display:grid; gap:12px}
+label{font-weight:700; display:block; margin-bottom:4px}
+input[type=text]{width:100%; font:inherit; padding:11px 14px; border:3px solid var(--ink); border-radius:14px; background:#fffaf4}
+.challenge{background:var(--pink); border:3px dashed var(--ink); border-radius:16px; padding:10px 14px; margin-bottom:14px; font-weight:700; text-align:center}
+.best{display:flex; justify-content:space-between; align-items:center; background:var(--yellow); border:2px solid var(--ink); border-radius:14px; padding:10px 14px; font-weight:700}
+.best b{font-family:"Jua",sans-serif; font-size:1.4rem; font-weight:400}
+ol.how{margin:8px 0 0; padding-left:1.3em}
+ol.how li{margin:4px 0}
+.ranks{list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px}
+.ranks li{display:flex; gap:10px; align-items:center; background:#fff7ee; border:2px solid var(--line); border-radius:12px; padding:6px 10px}
+.ranks .em{font-size:1.5rem}
+.ranks small{margin-left:auto; color:var(--soft); font-weight:500; white-space:nowrap}
+section.block{margin-top:16px}
+section.block h2{font-size:1.3rem; margin-bottom:4px}
+
+/* game */
+.hud{display:grid; grid-template-columns:auto 1fr 1fr; gap:8px; align-items:center; margin-bottom:12px}
+.hud .pill{background:#fff; border:3px solid var(--ink); border-radius:14px; padding:4px 10px; text-align:center; font-weight:700; line-height:1.25}
+.hud .pill small{display:block; font-size:.7rem; color:var(--soft); font-weight:500}
+.hud .pill span{font-family:"Jua",sans-serif; font-size:1.25rem}
+.lives{display:flex; gap:2px; font-size:1.5rem}
+.life.lost{filter:grayscale(1); opacity:.25; transform:scale(.8)}
+.prompt{text-align:center; margin-bottom:10px}
+.prompt h2{font-size:1.4rem}
+.prompt p{margin:2px 0 0; color:var(--soft); font-weight:500; min-height:1.5em}
+.bar{height:14px; border:3px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; margin:0 0 12px}
+.bar i{display:block; height:100%; width:0; background:var(--p)}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.cell{
+  aspect-ratio:1; display:flex; align-items:center; justify-content:center; padding:0;
+  font-size:clamp(1.8rem,9.5vw,2.7rem); line-height:1; background:#FFF9F0; border:3px solid var(--ink); border-radius:16px;
+  box-shadow:0 3px 0 var(--ink);
+}
+.cell:disabled{cursor:default; color:inherit}
+.cell.show{animation:pop .35s ease-out}
+.cell.empty{background:transparent; border:2px dashed #e5b9a4; box-shadow:none}
+.cell.cover{background:var(--yellow); font-family:"Jua",sans-serif; font-size:1.6rem; color:var(--ink)}
+button.cell.cover:not(:disabled):hover{background:#ffd966}
+.cell.gap{background:#fff; border-style:dashed; animation:blink 1s infinite}
+.cell.ok{background:var(--mint)}
+.cell.bad{background:var(--red)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes blink{50%{background:var(--pink)}}
+.target{display:flex; gap:10px; align-items:center; justify-content:center; background:var(--yellow); border:3px solid var(--ink); border-radius:16px; padding:8px 14px; margin:0 auto 12px; width:max-content; max-width:100%; font-weight:700}
+.target .e{font-size:2.4rem; line-height:1}
+.options{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.opt{display:flex; align-items:center; gap:10px; background:#fff; border:3px solid var(--ink); border-radius:16px; box-shadow:0 3px 0 var(--ink); padding:8px 12px; font-weight:700; text-align:left}
+.opt .e{font-size:2rem; line-height:1}
+.opt.ok{background:var(--mint)}
+.opt.bad{background:var(--red)}
+.opt:disabled{cursor:default; color:inherit}
+.feedback{min-height:2.6em; text-align:center; font-weight:700; margin:12px 0 0}
+.feedback.good{color:var(--mintd)}
+.feedback.badt{color:var(--pd)}
+.tools{display:flex; gap:10px; margin-top:10px}
+.tools .btn{flex:1}
+
+/* result */
+.result-top{text-align:center}
+.result-top .animal{font-size:5rem; line-height:1.1}
+.result-top h2{font-size:2rem}
+.result-top .score{font-family:"Jua",sans-serif; font-size:3rem; color:var(--pd); line-height:1.1}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0}
+.stats div{background:#fff7ee; border:2px solid var(--line); border-radius:12px; text-align:center; padding:6px}
+.stats b{display:block; font-family:"Jua",sans-serif; font-size:1.3rem; font-weight:400}
+.stats small{color:var(--soft)}
+.verdict{background:var(--pink); border:3px dashed var(--ink); border-radius:14px; padding:8px 12px; text-align:center; font-weight:700; margin:8px 0}
+.preview{display:block; width:100%; max-width:340px; height:auto; margin:14px auto; border:3px solid var(--ink); border-radius:18px; box-shadow:0 4px 0 var(--ink); background:#fff}
+.new{display:inline-block; background:var(--p); border:2px solid var(--ink); border-radius:999px; padding:0 10px; font-size:.9rem; vertical-align:middle; animation:bob 1.2s infinite}
+footer{text-align:center; color:var(--soft); font-size:.8rem; margin-top:22px}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(30px); opacity:0; background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-weight:500; transition:.25s; pointer-events:none; max-width:92vw; text-align:center; z-index:9}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+@media (min-width:480px){.app{padding-top:28px}}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- 시작 화면 -->
+  <section id="start" aria-labelledby="title">
+    <header class="flyer">
+      <span class="badge">🛒 오늘의 특가 · 기억력 세일</span>
+      <h1 id="title" tabindex="-1">냉장고 문 닫기<br><small style="font-size:.55em">장바구니 기억력 게임</small></h1>
+      <p>장바구니 속 물건, 잠깐 보여주고 사라집니다.<br>대파는 어디 갔을까요? <span class="bounce" aria-hidden="true">🥬</span></p>
+    </header>
+
+    <div id="challenge" class="challenge" hidden></div>
+
+    <div class="card stack">
+      <div class="best" id="bestBox"><span>🏆 내 최고 기록</span><b id="bestScore">기록 없음</b></div>
+      <div>
+        <label for="nick">닉네임 (선택)</label>
+        <input id="nick" type="text" maxlength="10" autocomplete="nickname" placeholder="예: 장보기 요정">
+      </div>
+      <button class="btn" id="startBtn" type="button">🛒 게임 시작!</button>
+    </div>
+
+    <section class="card block" aria-labelledby="howh">
+      <h2 id="howh">게임 방법</h2>
+      <ol class="how">
+        <li>물건이 나타나면 <b>위치까지</b> 잘 기억하세요. (3~5초)</li>
+        <li><b>홀수 라운드</b>: 사라진 물건 찾기 · <b>짝수 라운드</b>: 물건이 있던 칸 맞히기</li>
+        <li>우유·두유, 사과·토마토처럼 <b>비슷한 함정</b>을 조심!</li>
+        <li>틀리면 장바구니 🛒 하나가 사라져요. 3개 모두 없어지면 끝!</li>
+        <li>연속 정답은 <b>콤보 보너스</b>, 빠르게 맞히면 <b>스피드 보너스</b>!</li>
+      </ol>
+    </section>
+
+    <section class="card block" aria-labelledby="rankh">
+      <h2 id="rankh">기억력 등급표</h2>
+      <ul class="ranks" id="rankList"></ul>
+    </section>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section id="game" hidden aria-label="게임 화면">
+    <div class="hud">
+      <div class="lives" id="lives" role="img" aria-label="남은 목숨 3개"></div>
+      <div class="pill"><small>라운드</small><span id="hRound">1</span></div>
+      <div class="pill"><small>점수 · <em id="hCombo" style="font-style:normal">콤보 ×0</em></small><span id="hScore">0</span></div>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <h2 id="prompt" tabindex="-1">준비!</h2>
+        <p id="sub"></p>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <div id="targetBox" class="target" hidden><span class="e" id="tEmoji"></span><span id="tName"></span></div>
+      <div class="grid" id="grid"></div>
+      <div class="options" id="options" hidden></div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      <div class="tools">
+        <button class="btn mint small" id="skipBtn" type="button" hidden>⏭ 다 외웠어요</button>
+        <button class="btn sub small" id="quitBtn" type="button">🏠 처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="result" hidden aria-labelledby="rTitle">
+    <div class="card">
+      <div class="result-top">
+        <div class="animal" id="rAnimal" aria-hidden="true">🐠</div>
+        <h2 id="rTitle" tabindex="-1">기억력 금붕어</h2>
+        <p id="rDesc" style="margin:0;color:var(--soft)"></p>
+        <div class="score"><span id="rScore">0</span>점 <span class="new" id="rNew" hidden>NEW!</span></div>
+      </div>
+      <div class="stats">
+        <div><b id="rRound">0</b><small>도달 라운드</small></div>
+        <div><b id="rCorrect">0</b><small>정답 수</small></div>
+        <div><b id="rCombo">0</b><small>최고 콤보</small></div>
+      </div>
+      <div class="verdict" id="rVerdict" hidden></div>
+      <canvas id="cardCanvas" class="preview" width="1080" height="1350" role="img" aria-label="공유용 결과 카드 이미지"></canvas>
+      <div class="stack">
+        <button class="btn" id="shareBtn" type="button">📣 친구에게 도전장 보내기</button>
+        <div class="row">
+          <button class="btn sub small" id="saveBtn" type="button">🖼 카드 저장</button>
+          <button class="btn sub small" id="linkBtn" type="button">🔗 링크 복사</button>
+        </div>
+        <button class="btn mint" id="againBtn" type="button">🔄 한 판 더!</button>
+        <button class="btn sub small" id="homeBtn" type="button">🏠 처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 냉장고 문 닫기 · 장바구니 기억력 게임 &nbsp;|&nbsp; 기록은 이 기기에만 저장돼요</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const ITEMS = [
+ ['🍎','사과'],['🍅','토마토'],['🥛','우유'],['🍶','두유'],['🍞','식빵'],['🥖','바게트'],
+ ['🥕','당근'],['🌶️','고추'],['🍐','배'],['🥝','키위'],['🧅','양파'],['🧄','마늘'],
+ ['🍊','귤'],['🍑','복숭아'],['🥔','감자'],['🌰','밤'],['🍋','레몬'],['🧀','치즈'],
+ ['🥚','달걀'],['🍌','바나나'],['🍇','포도'],['🍓','딸기'],['🥦','브로콜리'],['🌽','옥수수'],
+ ['🍆','가지'],['🥬','대파'],['🍉','수박'],['🍄','버섯'],['🥩','소고기'],['🍗','닭다리'],
+ ['🐟','생선'],['🦐','새우'],['🍫','초콜릿'],['🍪','쿠키'],['🍙','주먹밥'],['🍜','라면'],
+ ['🧈','버터'],['🍯','꿀'],['🥜','땅콩'],['🍍','파인애플'],['🥥','코코넛'],['🥑','아보카도'],['🍒','체리']
+];
+const NAME = Object.fromEntries(ITEMS);
+const ALL = ITEMS.map(x => x[0]);
+const PAIRS = [['🍎','🍅'],['🥛','🍶'],['🍞','🥖'],['🥕','🌶️'],['🍐','🥝'],['🧅','🧄'],['🍊','🍑'],['🥔','🌰']];
+const TWIN = {}; PAIRS.forEach(p => { TWIN[p[0]] = p[1]; TWIN[p[1]] = p[0]; });
+const RANKS = [
+ {min:0,    emoji:'🐠', name:'금붕어',  desc:'3초 전 일도 가물가물!'},
+ {min:600,  emoji:'🐿️', name:'다람쥐',  desc:'도토리 묻은 곳은 기억해요'},
+ {min:1500, emoji:'🐦', name:'까마귀',  desc:'영리한 장보기 달인'},
+ {min:2800, emoji:'🐘', name:'코끼리',  desc:'절대 잊지 않는 기억의 왕'}
+];
+const rankOf = s => { let r = RANKS[0]; RANKS.forEach(x => { if (s >= x.min) r = x; }); return r; };
+const rand = n => Math.floor(Math.random()*n);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const fmt = n => Number(n).toLocaleString('ko-KR');
+
+/* 챌린지 파라미터 */
+const params = new URLSearchParams(location.search);
+let chScore = parseInt(params.get('c'),10);
+if (!(chScore >= 0 && chScore <= 999999)) chScore = null;
+const chName = (params.get('n')||'').replace(/[<>]/g,'').trim().slice(0,12) || '친구';
+
+/* 상태 */
+let S = null, timers = [], best = null, lastShare = null;
+try { best = JSON.parse(store.get('fdmg_best')||'null'); } catch(e){ best = null; }
+if (!best || typeof best !== 'object' || !isFinite(best.score) || best.score < 0) best = null;
+else if (typeof best.emoji !== 'string') best.emoji = rankOf(best.score).emoji;
+const later = (fn,ms) => timers.push(setTimeout(fn,ms));
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+function show(id){
+  ['start','game','result'].forEach(k => { $('#'+k).hidden = (k !== id); });
+  window.scrollTo(0,0);
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.id); toast.id = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+function nickname(){ return ($('#nick').value||'').trim().slice(0,10); }
+function focusPrompt(){ try{ $('#prompt').focus({preventScroll:true}); }catch(e){} }
+
+/* 시작 화면 */
+function initStart(){
+  $('#nick').value = store.get('fdmg_name') || '';
+  $('#bestScore').textContent = best ? fmt(best.score)+'점 '+best.emoji : '기록 없음';
+  $('#rankList').innerHTML = RANKS.map((r,i) => {
+    const next = RANKS[i+1];
+    const range = next ? fmt(r.min)+'~'+fmt(next.min-1)+'점' : fmt(r.min)+'점 이상';
+    return '<li><span class="em" aria-hidden="true">'+r.emoji+'</span><b>'+r.name+'</b><small>'+range+'</small></li>';
+  }).join('');
+  if (chScore !== null){
+    const c = $('#challenge'); c.hidden = false;
+    c.textContent = '🔥 ' + chName + '님이 ' + fmt(chScore) + '점으로 도전장을 보냈어요! 이길 수 있나요?';
+  }
+}
+
+/* 게임 */
+function newGame(){
+  clearTimers();
+  store.set('fdmg_name', nickname());
+  S = {round:0, score:0, lives:3, combo:0, maxCombo:0, correct:0, cells:[], mode:'', target:'', targetIdx:-1, locked:true, t0:0, n:0};
+  show('game'); hud(); nextRound();
+}
+function hud(){
+  let h = '';
+  for (let i=0;i<3;i++) h += '<span class="life'+(i<S.lives?'':' lost')+'" aria-hidden="true">🛒</span>';
+  $('#lives').innerHTML = h; $('#lives').setAttribute('aria-label','남은 목숨 '+S.lives+'개');
+  $('#hRound').textContent = Math.max(1,S.round);
+  $('#hScore').textContent = fmt(S.score);
+  $('#hCombo').textContent = '콤보 ×' + S.combo;
+}
+function buildBasket(n, mode, r){
+  const pool = shuffle(ALL), chosen = []; let target = null;
+  if (mode === 'position' && r >= 2){
+    const k = Math.min(Math.floor(r/2), 3, Math.floor(n/2));
+    shuffle(PAIRS).slice(0,k).forEach(p => chosen.push(p[0], p[1]));
+    if (k) target = chosen[rand(chosen.length)];
+  }
+  if (mode === 'missing' && r >= 2){
+    const p = PAIRS[rand(PAIRS.length)]; target = p[rand(2)]; chosen.push(target);
+  }
+  for (const e of pool){
+    if (chosen.length >= n) break;
+    if (chosen.includes(e) || (TWIN[e] && chosen.includes(TWIN[e]))) continue;
+    chosen.push(e);
+  }
+  const items = shuffle(chosen);
+  if (!target) target = items[rand(items.length)];
+  return {items, target};
+}
+function nextRound(){
+  S.round++; S.mode = S.round % 2 ? 'missing' : 'position';
+  const n = Math.min(12, 3 + S.round); S.n = n;
+  const b = buildBasket(n, S.mode, S.round);
+  const pos = shuffle([...Array(12).keys()]).slice(0,n);
+  S.cells = Array(12).fill(null);
+  b.items.forEach((e,i) => { S.cells[pos[i]] = e; });
+  S.target = b.target; S.targetIdx = S.cells.indexOf(b.target);
+  S.locked = true; hud();
+  memorize();
+}
+function setPrompt(t, s){ $('#prompt').textContent = t; $('#sub').textContent = s||''; }
+function setFeedback(t, cls){ const f = $('#feedback'); f.textContent = t||''; f.className = 'feedback' + (cls?' '+cls:''); }
+function renderGrid(fn){
+  let h = '';
+  for (let i=0;i<12;i++){
+    const o = fn(i, S.cells[i]);
+    h += '<button type="button" class="cell '+(o.cls||'')+'" data-i="'+i+'"'+(o.dis?' disabled':'')+' aria-label="'+(o.label||'')+'">'+(o.txt||'')+'</button>';
+  }
+  $('#grid').innerHTML = h;
+}
+const showCell = (i,e,extra) => e
+  ? {cls:'show'+(extra?' '+extra:''), txt:e, dis:true, label:(i+1)+'번째 칸, '+NAME[e]}
+  : {cls:'empty', dis:true, label:(i+1)+'번째 칸, 비어 있음'};
+
+function memorize(){
+  const sec = Math.round(Math.max(3, 5-(S.round-1)*0.2)*10)/10, ms = sec*1000;
+  setPrompt('장바구니를 잘 보세요!', S.n+'가지 물건 · '+sec.toFixed(1)+'초 뒤 사라져요');
+  setFeedback('');
+  $('#options').hidden = true; $('#targetBox').hidden = true; $('#skipBtn').hidden = false;
+  renderGrid((i,e) => showCell(i,e));
+  const f = $('#barFill');
+  f.style.transition = 'none'; f.style.width = '100%'; void f.offsetWidth;
+  f.style.transition = 'width '+ms+'ms linear'; f.style.width = '0%';
+  focusPrompt();
+  later(cover, ms);
+}
+function cover(){
+  clearTimers();
+  $('#skipBtn').hidden = true;
+  const f = $('#barFill'); f.style.transition = 'none'; f.style.width = '0%';
+  setPrompt('가려지는 중…', '');
+  renderGrid((i,e) => e ? {cls:'cover', txt:'?', dis:true, label:(i+1)+'번째 칸, 가려짐'} : showCell(i,e));
+  later(ask, 900);
+}
+function ask(){
+  S.t0 = performance.now(); S.locked = false;
+  if (S.mode === 'missing'){
+    setPrompt('무엇이 사라졌을까요? 🤔', '빈칸에 있던 물건을 고르세요');
+    renderGrid((i,e) => i === S.targetIdx
+      ? {cls:'gap', txt:'❓', dis:true, label:(i+1)+'번째 칸, 비어 있음'}
+      : showCell(i,e));
+    const shown = S.cells.filter((e,i) => e && i !== S.targetIdx);
+    const opts = [S.target];
+    if (TWIN[S.target] && !shown.includes(TWIN[S.target])) opts.push(TWIN[S.target]);
+    const need = S.round < 3 ? 3 : 4;
+    for (const e of shuffle(ALL)){
+      if (opts.length >= need) break;
+      if (opts.includes(e) || shown.includes(e)) continue;
+      opts.push(e);
+    }
+    const o = $('#options'); o.hidden = false;
+    o.innerHTML = shuffle(opts).map(e =>
+      '<button type="button" class="opt" data-e="'+e+'"><span class="e" aria-hidden="true">'+e+'</span><span>'+NAME[e]+'</span></button>').join('');
+  } else {
+    setPrompt('어느 칸에 있었나요? 🤔', '가려진 칸 중에서 골라 보세요');
+    $('#targetBox').hidden = false; $('#tEmoji').textContent = S.target; $('#tName').textContent = NAME[S.target];
+    $('#options').hidden = true;
+    renderGrid((i,e) => e
+      ? {cls:'cover', txt:'?', dis:false, label:(i+1)+'번째 칸, 가려짐. 선택하려면 누르세요'}
+      : showCell(i,e));
+  }
+  focusPrompt();
+}
+function resolve(ok){
+  S.locked = true;
+  let msg;
+  if (ok){
+    S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.correct++;
+    const speed = (performance.now() - S.t0) < 4000 ? 30 : 0;
+    const pts = 100 + Math.min(S.combo-1,10)*20 + S.round*10 + speed;
+    S.score += pts;
+    msg = '정답! +'+pts+'점' + (S.combo>1 ? ' (콤보 ×'+S.combo+')' : '') + (speed ? ' ⚡' : '');
+  } else {
+    S.lives--; S.combo = 0;
+    msg = '아쉬워요! 정답은 '+S.target+' '+NAME[S.target]+(S.lives>0?'':' · 장바구니가 모두 사라졌어요');
+  }
+  hud(); setFeedback(msg, ok?'good':'badt');
+  later(() => { S.lives <= 0 ? endGame() : nextRound(); }, ok ? 1300 : 2100);
+}
+$('#options').addEventListener('click', ev => {
+  const b = ev.target.closest('.opt'); if (!b || !S || S.locked) return;
+  const ok = b.dataset.e === S.target;
+  document.querySelectorAll('#options .opt').forEach(x => {
+    x.disabled = true;
+    if (x.dataset.e === S.target) x.classList.add('ok');
+  });
+  if (!ok) b.classList.add('bad');
+  renderGrid((i,e) => i === S.targetIdx ? showCell(i,S.target,'ok') : showCell(i,e));
+  resolve(ok);
+});
+$('#grid').addEventListener('click', ev => {
+  const b = ev.target.closest('.cell'); if (!b || !S || b.disabled || S.locked || S.mode !== 'position') return;
+  const idx = +b.dataset.i, ok = idx === S.targetIdx;
+  renderGrid((i,e) => showCell(i,e, i === S.targetIdx ? 'ok' : (i === idx ? 'bad' : '')));
+  resolve(ok);
+});
+$('#skipBtn').addEventListener('click', cover);
+$('#quitBtn').addEventListener('click', () => { clearTimers(); show('start'); initStart(); $('#title').focus(); });
+
+/* 결과 */
+function endGame(){
+  clearTimers();
+  const rank = rankOf(S.score);
+  const isNew = S.score > 0 && (!best || S.score > best.score);
+  if (isNew){ best = {score:S.score, round:S.round, emoji:rank.emoji, name:rank.name}; store.set('fdmg_best', JSON.stringify(best)); }
+  $('#rAnimal').textContent = rank.emoji;
+  $('#rTitle').textContent = '기억력 ' + rank.name;
+  $('#rDesc').textContent = rank.desc;
+  $('#rScore').textContent = fmt(S.score);
+  $('#rNew').hidden = !isNew;
+  $('#rRound').textContent = S.round;
+  $('#rCorrect').textContent = S.correct;
+  $('#rCombo').textContent = '×' + S.maxCombo;
+  const v = $('#rVerdict');
+  if (chScore !== null){
+    v.hidden = false;
+    v.textContent = S.score > chScore ? '🎉 '+chName+'님의 '+fmt(chScore)+'점을 이겼어요!'
+      : S.score === chScore ? '🤝 '+chName+'님과 무승부!'
+      : '😤 '+chName+'님(' + fmt(chScore) + '점)까지 ' + fmt(chScore - S.score) + '점 모자라요!';
+  } else v.hidden = true;
+  const link = shareLink();
+  lastShare = {score:S.score, rank, link};
+  show('result'); $('#rTitle').focus();
+  drawCard(rank);
+}
+function shareLink(){
+  const base = location.href.split('#')[0].split('?')[0];
+  const n = nickname();
+  return base + '?c=' + S.score + (n ? '&n='+encodeURIComponent(n) : '');
+}
+function shareText(){
+  const who = nickname() || '나';
+  return who+'의 기억력은 '+lastShare.rank.emoji+' '+lastShare.rank.name+'! 장바구니 기억력 게임 '+fmt(lastShare.score)+'점 🛒 이길 수 있어?';
+}
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawCard(rank){
+  const go = () => {
+    const c = $('#cardCanvas'), g = c.getContext('2d'), W = 1080, H = 1350;
+    const EM = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    const F = '"Jua","Noto Sans KR",sans-serif';
+    g.clearRect(0,0,W,H);
+    const grad = g.createLinearGradient(0,0,0,H); grad.addColorStop(0,'#FF7A59'); grad.addColorStop(1,'#FFE3C9');
+    g.fillStyle = grad; g.fillRect(0,0,W,H);
+    const dots = ['#FFE69A','#CFF0E0','#FFD6DD','#ffffff'];
+    for (let i=0;i<26;i++){ g.fillStyle = dots[i%4]; g.globalAlpha = .55; g.beginPath(); g.arc((i*397)%W, (i*271)%H, 14+(i*7)%30, 0, 7); g.fill(); }
+    g.globalAlpha = 1; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#3b2218'; g.font = '68px '+F; g.fillText('🛒 냉장고 문 닫기', W/2, 110, 960);
+    g.font = '36px '+F; g.fillText('장바구니 기억력 게임', W/2, 170, 960);
+    g.fillStyle = '#3b2218'; rr(g,90,236,900,960,56); g.fill();
+    g.fillStyle = '#fff'; rr(g,90,222,900,960,56); g.fill();
+    g.lineWidth = 8; g.strokeStyle = '#3b2218'; g.stroke();
+    g.font = '280px '+EM; g.fillStyle = '#000'; g.fillText(rank.emoji, W/2, 440);
+    g.fillStyle = '#3b2218'; g.font = '40px '+F; g.fillText((nickname() || '나') + '의 기억력은', W/2, 660, 820);
+    g.fillStyle = '#C93D1F'; g.font = '130px '+F; g.fillText(rank.name, W/2, 770, 820);
+    g.fillStyle = '#3b2218'; g.font = '170px '+F; g.fillText(fmt(S.score)+'점', W/2, 940, 820);
+    g.fillStyle = '#7a5a4c'; g.font = '40px '+F; g.fillText(rank.desc, W/2, 1040, 820);
+    g.fillStyle = '#FFE69A'; rr(g,140,1080,800,70,35); g.fill(); g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#3b2218'; g.font = '36px '+F;
+    g.fillText('라운드 '+S.round+' · 정답 '+S.correct+' · 최고 콤보 ×'+S.maxCombo, W/2, 1116, 760);
+    g.fillStyle = '#3b2218'; g.font = '60px '+F; g.fillText('나를 이겨봐! 🔥', W/2, 1265);
+    g.font = '30px '+F; g.fillText('© 2026 냉장고 문 닫기', W/2, 1315);
+  };
+  const p = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('60px Jua','냉장고 문 닫기 0123456789점')]) : Promise.resolve();
+  p.then(go, go);
+}
+function copy(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(()=>true, ()=>fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select(); let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){}
+  t.remove(); return ok;
+}
+function canvasBlob(){ return new Promise(res => $('#cardCanvas').toBlob(res,'image/png')); }
+
+$('#saveBtn').addEventListener('click', async () => {
+  const blob = await canvasBlob(); if (!blob){ toast('이미지를 만들지 못했어요'); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'memory-card-'+lastShare.score+'.png'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000); toast('카드 이미지를 저장했어요 🖼');
+});
+$('#linkBtn').addEventListener('click', async () => {
+  const ok = await copy(shareText()+' '+lastShare.link);
+  toast(ok ? '도전장 링크를 복사했어요 🔗' : '복사하지 못했어요. 주소창의 링크를 직접 공유해 주세요');
+});
+$('#shareBtn').addEventListener('click', async () => {
+  const text = shareText(), url = lastShare.link;
+  if (navigator.share){
+    try {
+      const blob = await canvasBlob();
+      const data = {title:'냉장고 문 닫기', text, url};
+      if (blob && navigator.canShare){
+        const file = new File([blob], 'memory-card.png', {type:'image/png'});
+        if (navigator.canShare({files:[file]})) data.files = [file];
+      }
+      await navigator.share(data); return;
+    } catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  const ok = await copy(text+' '+url);
+  toast(ok ? '도전장 문구와 링크를 복사했어요! 붙여넣어 보내세요 📣' : '공유에 실패했어요. 카드 저장 후 직접 보내 주세요');
+});
+$('#againBtn').addEventListener('click', newGame);
+$('#homeBtn').addEventListener('click', () => { show('start'); initStart(); $('#title').focus(); });
+$('#startBtn').addEventListener('click', newGame);
+
+initStart();
+})();
+</script>
+</body>
+</html>
